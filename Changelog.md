@@ -1,3 +1,15 @@
+### pynac-0.3.3 (April 11, 2014)
+* fixed the series expansion of zeta(s) around 1
+* print_latex of wildcards
+* clear the libtool versioning scheme
+* sync with current GiNaC as much as possible
+
+### pynac-0.3.2 (March 20, 2014)
+* memory leaks fixed
+* framework for explicit template instantiation
+* implement function::subs() callback into Python
+* merging branch evalf_dict
+
 ### pynac-0.3.1 (September 29, 2013)
 * Implement Pynac->Python callback for function::subs() Sage issue #14800
 * Change argument of evalf to an arbitrary dict Sage issue #12289
