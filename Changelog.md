@@ -1,4 +1,4 @@
-### pynac-0.3.3 (April 11, 2014)
+### pynac-0.3.3 (April 11, 2015)
 * fixed the series expansion of zeta(s) around 1
 * print_latex of wildcards
 * clear the libtool versioning scheme
