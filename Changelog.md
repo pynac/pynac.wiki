@@ -1,3 +1,7 @@
+### pynac-0.3.4 (April 17, 2015)
+* revert GiNaC commit interfering with Pynac print order
+* fix code that produced warnings
+
 ### pynac-0.3.3 (April 11, 2015)
 * fixed the series expansion of zeta(s) around 1
 * print_latex of wildcards
