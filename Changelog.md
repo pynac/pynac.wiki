@@ -1,4 +1,4 @@
-### pynac-0.3.4 (April 17, 2015)
+### pynac-0.3.5 (April 17, 2015)
 * revert GiNaC commit interfering with Pynac print order
 * fix code that produced warnings
 
