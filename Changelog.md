@@ -1,3 +1,8 @@
+### pynac-0.3.6 (April 30, 2015)
+* treat muls and powers only with integer +/- one as special
+* `0^0` is no longer an error
+* latest version of AX_PYTHON_DEVEL macro
+
 ### pynac-0.3.5 (April 17, 2015)
 * revert GiNaC commit interfering with Pynac print order
 * fix code that produced warnings
