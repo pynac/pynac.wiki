@@ -63,4 +63,7 @@ protected:
 	 *  of the default constructor to avoid assigning tinfo_key twice). */
 	basic(tinfo_t ti) : tinfo_key(ti), flags(0) {}
 ```
-Note that with the first constructor the subclasses of `basic` get initialized with a `tinfo_key` equal to the subclass's `tinfo_static` which were defined by the three macros shown above.
+Note that with the first constructor the subclasses of `basic` get initialized with a `tinfo_key` equal to a pointer to the subclass's `tinfo_static` which were defined by the three macros shown above. The second constructor allows setting with a different value (where is this relevant?)
+
+### Usage in Pynac
+
