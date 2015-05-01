@@ -1,14 +1,11 @@
-(applicable to 0.4.0+)
+In 2008 GiNaC switched to C++ RTTI. To assess if Pynac can or should do that one has to look at what Pynac does with `tinfo_key`.
 
-The member fields `tinfo` and `tinfo_key` are prone to confusion, so let's write down what can be said about them.
-
-### `tinfo_key`
-`tinfo_key` is declared as `tinfo_key_t const*` field of `class registered_class_options` in `registrar.h`, where `tinfo_key_t` is an alias of `size_t`. The accessor is `get_id()`. It is initialized **by reference** on class construction. The `registrar` source provides access to a global function:
+### `registered_class_options::tinfo_key`
+`tinfo_key` is declared as `tinfo_t` field of `class registered_class_options` in `registrar.h`, where `tinfo_t` is an alias of `const void *`. The accessor is `get_id()`. It is initialized **by reference** on class construction. The `registrar` source provides access to a global function:
 ```
-tinfo_key_t const* find_tinfo_key(const std::string &class_name)
+tinfo_t find_tinfo_key(const std::string &class_name)
 {
-	const tinfo_key_t* t = registered_class_info::find(class_name)->options.get_id();
-        return t;
+	return registered_class_info::find(class_name)->options.get_id();
 }
 ```
 This returns `tinfo_key` of the class with name `classname`. Note that
@@ -49,3 +46,17 @@ GINAC_IMPLEMENT_REGISTERED_CLASS_OPT(mul, expairseq,
 ...
 ```
 The tutorial gives instructions for usage of these: http://www.ginac.de/tutorial/#Adding-classes
+
+### `basic::tinfo:key`
+
+The field with the same name and type of `class basic` is accessed with `tinfo()` and initialized in two possible constructors:
+```
+	// default constructor...
+protected:
+	basic() : tinfo_key(&tinfo_static), flags(0) {}
+...
+protected:
+	/** Constructor with specified tinfo_key (used by derived classes instead
+	 *  of the default constructor to avoid assigning tinfo_key twice). */
+	basic(tinfo_t ti) : tinfo_key(ti), flags(0) {}
+```
