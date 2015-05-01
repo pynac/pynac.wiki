@@ -21,17 +21,20 @@ The `registered_class_options` objects themselves are created indirectly in the 
 #define GINAC_IMPLEMENT_REGISTERED_CLASS(classname, supername) \
         GiNaC::registered_class_info classname::reg_info =
  GiNaC::registered_class_info(GiNaC::registered_class_options(#classname, #supername,
- typeid(classname).hash_code(), &classname::unarchive));
+ typeid(classname).hash_code(), &classname::unarchive)) \
+	const GiNaC::tinfo_static_t classname::tinfo_static = {};
 
 #define GINAC_IMPLEMENT_REGISTERED_CLASS_OPT(classname, supername, options) \
         GiNaC::registered_class_info classname::reg_info =
  GiNaC::registered_class_info(GiNaC::registered_class_options(#classname, #supername,
- typeid(classname).hash_code(), &classname::unarchive).options);
+ typeid(classname).hash_code(), &classname::unarchive).options) \
+	const GiNaC::tinfo_static_t classname::tinfo_static = {};
 
 #define GINAC_IMPLEMENT_REGISTERED_CLASS_OPT_T(classname, supername, options) \
         GiNaC::registered_class_info classname::reg_info =
  GiNaC::registered_class_info(GiNaC::registered_class_options(#classname, #supername,
- typeid(classname).hash_code(), &classname::unarchive).options);
+ typeid(classname).hash_code(), &classname::unarchive).options) \
+	const GiNaC::tinfo_static_t classname::tinfo_static = {};
 ```
 which are expanded from inside every `basic` subclass `cpp` file, for example `mul.cpp`:
 ```
@@ -47,7 +50,7 @@ GINAC_IMPLEMENT_REGISTERED_CLASS_OPT(mul, expairseq,
 ```
 The tutorial gives instructions for usage of these: http://www.ginac.de/tutorial/#Adding-classes
 
-### `basic::tinfo:key`
+### `basic::tinfo_key`
 
 The field with the same name and type of `class basic` is accessed with `tinfo()` and initialized in two possible constructors:
 ```
@@ -60,3 +63,4 @@ protected:
 	 *  of the default constructor to avoid assigning tinfo_key twice). */
 	basic(tinfo_t ti) : tinfo_key(ti), flags(0) {}
 ```
+Note that with the first constructor the subclasses of `basic` get initialized with a `tinfo_key` equal to the subclass's `tinfo_static` which were defined by the three macros shown above.
