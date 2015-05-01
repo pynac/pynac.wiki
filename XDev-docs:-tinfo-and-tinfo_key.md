@@ -1,0 +1,1 @@
+The member fields `tinfo` and `tinfo_key` are prone to confusion, and they are not documented at ginac.de so let's write down what can be said about them.
