@@ -2,6 +2,37 @@ Pynac is a C++ library for symbolic manipulation based on GiNaC. It can use arbi
 
 GiNaC has great documentation. It's a good idea to read the [tutorial](http://www.ginac.de/tutorial/) to get familiar with the library. The [reference manual](http://www.ginac.de/reference/) for GiNaC can also be useful to find your way around.
 
+One way to set up a development pipeline is to follow these steps:
+
+0. have Sage built from git source
+1. `cd` into `SAGE_ROOT`
+2. clone the pynac repository: `git clone git@github.com:pynac/pynac.git` or extract the source from the `upstream` subdirectory with `tar xvfj upstream/pynac-...tar.bz2`
+3. `cd` into the created directory
+4. if you cloned the repo this is the time to create files needed for build (they are included in the tarball). This needs `autoconf`, `automake`, `m4`, `libtoolize`, and `autoreconf` installed on your machine. Do:
+```
+user@host: aclocal
+user@host: autoconf
+user@host: autoreconf --install
+user@host: automake
+```
+Now type `./configure` and the development environment is set up.
+
+After having changed Pynac to your liking you want to test it inside the newest Sage.
+
+1. inside `$SAGE_ROOT/pynac` say `make dist`
+2. copy the resulting `bz2` tarball to `$SAGE_ROOT/upstream`
+3. `cd` to `$SAGE_ROOT` and:
+```
+user@host: ./sage -sh sage-fix-pkg-checksums
+user@host: ./sage -f pynac
+user@host: make
+user@host: ./sage -tp -a
+```
+If no doctests fail you're ready to go!
+
+
+(Previously the install instructions went like this:)
+
 In order to start working on the source code go to your `SAGE_ROOT` and run
 `./sage -f -m spkg/standard/pynac-*.spkg`.
 
