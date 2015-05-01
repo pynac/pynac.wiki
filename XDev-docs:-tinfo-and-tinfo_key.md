@@ -19,4 +19,33 @@ with `class_info` having its own header: https://github.com/pynac/pynac/blob/mas
 
 (Quiz question: Where and when is the data for the `find` lookup gathered?)
 
-The `registered_class_options` class is created
+The `registered_class_options` objects themselves are created indirectly in the C-style macros
+```
+#define GINAC_IMPLEMENT_REGISTERED_CLASS(classname, supername) \
+        GiNaC::registered_class_info classname::reg_info =
+ GiNaC::registered_class_info(GiNaC::registered_class_options(#classname, #supername,
+ typeid(classname).hash_code(), &classname::unarchive));
+
+#define GINAC_IMPLEMENT_REGISTERED_CLASS_OPT(classname, supername, options) \
+        GiNaC::registered_class_info classname::reg_info =
+ GiNaC::registered_class_info(GiNaC::registered_class_options(#classname, #supername,
+ typeid(classname).hash_code(), &classname::unarchive).options);
+
+#define GINAC_IMPLEMENT_REGISTERED_CLASS_OPT_T(classname, supername, options) \
+        GiNaC::registered_class_info classname::reg_info =
+ GiNaC::registered_class_info(GiNaC::registered_class_options(#classname, #supername,
+ typeid(classname).hash_code(), &classname::unarchive).options);
+```
+which are expanded from inside every `basic` subclass `cpp` file, for example `mul.cpp`:
+```
+namespace GiNaC {
+
+GINAC_IMPLEMENT_REGISTERED_CLASS_OPT(mul, expairseq,
+  print_func<print_context>(&mul::do_print).
+  print_func<print_latex>(&mul::do_print_latex).
+  print_func<print_csrc>(&mul::do_print_csrc).
+  print_func<print_tree>(&mul::do_print_tree).
+  print_func<print_python_repr>(&mul::do_print_python_repr))
+...
+```
+The tutorial gives instructions for usage of these: http://www.ginac.de/tutorial/#Adding-classes
