@@ -79,4 +79,7 @@ Note that with the first constructor the subclasses of `basic` get initialized w
 * in `basic::operator=(const basic & other)` to see if the class of `other` is derived
 * in `basic::match` to see if an expression matches a pattern
 * in `basic::is_equal` and `basic::compare` to check equality and ordering(!) of two `basic`s
-* 
+* in `expairseq::match`, `expairseq::construct_from_2_ex`, `expairseq::make_flat`
+* in `print_order::compare` a big case switch that cries for polymorphism
+
+There are a few comparisons with specific `tinfo::static`s, these can immediately replaced with `is_exactly_a`.
