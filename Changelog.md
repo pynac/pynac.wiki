@@ -1,3 +1,8 @@
+### pynac-0.3.7 (May 04, 2015)
+* unhandled print order comparisons now call generic code instead of throwing exceptions
+* fix bug in adds with simplified numerics
+* check if infinity direction is numeric before comparing to zero
+
 ### pynac-0.3.6 (April 30, 2015)
 * treat muls and powers only with integer +/- one as special
 * `0^0` is no longer an error
