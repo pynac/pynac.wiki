@@ -11,3 +11,5 @@ At the moment there are three Pynac `constant`s: `Pi`, `Catalan`, `Euler` (while
   }
 ```
 So Pynac constants are just a wrapper around Sage functionality, which themselves are a wrapper around the respective low-level computation.
+
+Until #39 there was practically no logic in GiNaC having to deal with `constant` as a special case, they were just fancy numerics.
