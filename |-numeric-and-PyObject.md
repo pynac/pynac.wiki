@@ -11,4 +11,12 @@ The polymorphic behaviour of `numeric` (in e.g. versions up to 0.3.7) is quite l
 * `PyObject*`: set `t=PYOBJECT`, `v=arg`
 * and a deserialization ctor
 
-where `numeric::Integer()` and the Py* functions all return `PyObject*`.
+where `numeric::Integer()`, `Rational`, `coerce` and the Py* functions all return `PyObject*`.
+
+### `PyObject` management
+
+No smart pointers are used to hold PyObjects. With `PY_INCREF` and `PY_DECREF` Python's garbage collector is controlled. `PY_DECREF` is missing
+
+* with statics, e.g. `pyfunc_Float`, `pyfunc_Integer`
+* with globals, e.g. `ZERO`, `ONE`, `TWO`
+* in `print_numeric` (the two pointers returned by `to_pyobject`), there also other objects are `delete`d not `DECREF`d
