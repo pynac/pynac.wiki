@@ -19,4 +19,4 @@ No smart pointers are used to hold PyObjects. With `PY_INCREF` and `PY_DECREF` P
 
 * with statics, e.g. `pyfunc_Float`, `pyfunc_Integer`
 * with globals, e.g. `ZERO`, `ONE`, `TWO`
-* in `print_numeric` (the two pointers returned by `to_pyobject`), there also other objects are `delete`d not `DECREF`d
+
