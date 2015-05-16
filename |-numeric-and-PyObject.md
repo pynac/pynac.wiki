@@ -18,5 +18,9 @@ where `numeric::Integer()`, `Rational`, `coerce` and the Py* functions all retur
 No smart pointers are used to hold PyObjects. With `PY_INCREF` and `PY_DECREF` Python's garbage collector is controlled. `PY_DECREF` is missing
 
 * with statics, e.g. `pyfunc_Float`, `pyfunc_Integer`
-* with globals, e.g. `ZERO`, `ONE`, `TWO`
+* with globals, e.g. `ZERO`, `ONE`, `TWO`, `I`
 
+An interesting case are the non-temporary numerics in `numeric.cpp`.
+
+### `I`
+The `I` numeric is accessible Pynac-widely. It gets initialized on startup in `ginac_pyinit_I()` which is called from `sage/symbolic/pynac.pyx:init_pynac_I()` with the temporary `pynac_I` as argument. The then set `GiNaC::I` is subsequently referenced as `g_I` as argument to a call to `new_Expression_from_GEx`. The so created expression is then referenced by the Python global `I`. Huh?
