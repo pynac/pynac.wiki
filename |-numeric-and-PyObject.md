@@ -37,7 +37,7 @@ namespace GiNaC {
 numeric I;
 ...
 ```
-It gets initialized on startup in `ginac_pyinit_I()` which is called from `sage/symbolic/pynac.pyx:init_pynac_I()` with the global `pynac_I` as argument which itself is set from the real thing. Question: what is `pynac_I` used for later?
+It gets initialized on startup in `ginac_pyinit_I()` which is called from `sage/symbolic/pynac.pyx:init_pynac_I()` with the global `pynac_I` as argument which itself is set from the real thing. Question: what is `pynac_I` used for later? Answer: Nothing outside `pynac.pyx` so it was probably an attempt to proactively provide a Cython handle to it without symbolic baggage.
 ```
 cdef Element pynac_I
 I = None
@@ -51,11 +51,14 @@ def init_pynac_I():
     I = new_Expression_from_GEx(ring.SR, g_I)
 ```
 The then set `GiNaC::I` is subsequently referenced via its `g_I` alias as argument to a call to `new_Expression_from_GEx`. The so created expression is then referenced by the Python global `I`.
-Question: `numeric` is not a subclass of `ex`. So why and how can `g_I` stand as an `ex`?
+Question: `numeric` is not a subclass of `ex`. So why and how can `g_I` stand as an `ex`? A: Through the ctor `ex::ex(const basic &)` which creates a `numeric::duplicate()`.
+
+So the onion shells grow like this:
 ```
-tmp K.gen() ---> tmp pynac_I ---> global GiNaC::I (INCREF)
-global GiNaC::I ("GEx g_I") <--- global sage.I
+tmp K.gen() ---> global pynac_I ---> global GiNaC::I (INCREF)
+global GiNaC::I ---> alias ex g_I ---> global sage.I
 ```
+
 However, what happens when `Sage.I` gets destroyed? The relevant part of the `symbolic/ginac.pxd` declaration file:
 ```
     GEx g_I "I"
@@ -83,4 +86,4 @@ cdef Expression new_Expression_from_pyobject(parent, x):
      return new_Expression_from_GEx(parent, exp)
 ```
 
-The destruction of the `numeric` part of `GiNaC::I` on Pynac shutdown signals to the Python GC. 
+The destruction of the `numeric` part of `GiNaC::I` on Pynac shutdown finally signals to the Python GC to mop up the `PyObject`. 
