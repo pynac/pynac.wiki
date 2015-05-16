@@ -23,4 +23,8 @@ No smart pointers are used to hold PyObjects. With `PY_INCREF` and `PY_DECREF` P
 An interesting case are the non-temporary numerics in `numeric.cpp`.
 
 ### `I`
-The `I` numeric is accessible Pynac-widely. It gets initialized on startup in `ginac_pyinit_I()` which is called from `sage/symbolic/pynac.pyx:init_pynac_I()` with the temporary `pynac_I` as argument. The then set `GiNaC::I` is subsequently referenced as `g_I` as argument to a call to `new_Expression_from_GEx`. The so created expression is then referenced by the Python global `I`. Huh?
+The `I` numeric is accessible Pynac-widely. It gets initialized on startup in `ginac_pyinit_I()` which is called from `sage/symbolic/pynac.pyx:init_pynac_I()` with the temporary `pynac_I` as argument. The then set `GiNaC::I` is subsequently referenced as `g_I` as argument to a call to `new_Expression_from_GEx`. The so created expression is then referenced by the Python global `I`. From 
+```
+tmp K.gen() ---> tmp pynac_I ---> global GiNaC::I (INCREF) <--- global GEx g_I <--- global sage.I
+```
+The destruction of the `numeric` part of `GiNaC::I` on library shutdown signals to the Python GC.
