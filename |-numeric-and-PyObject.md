@@ -23,10 +23,25 @@ No smart pointers are used to hold PyObjects. With `PY_INCREF` and `PY_DECREF` P
 An interesting case are the non-temporary numerics in `numeric.cpp`.
 
 ### `I`
-The `I` numeric is accessible Pynac-widely. It gets initialized on startup in `ginac_pyinit_I()` which is called from `sage/symbolic/pynac.pyx:init_pynac_I()` with the temporary `pynac_I` as argument. The then set `GiNaC::I` is subsequently referenced as `g_I` as argument to a call to `new_Expression_from_GEx`. The so created expression is then referenced by the Python global `I`.
+The `I` numeric is accessible Pynac-widely. It gets initialized on startup in `ginac_pyinit_I()` which is called from `sage/symbolic/pynac.pyx:init_pynac_I()` with the global `pynac_I` as argument which itself is set from the real thing. Question: what is `pynac_I` used for?
+```
+cdef Element pynac_I
+I = None
+
+def init_pynac_I():
+    global pynac_I, I
+    from sage.rings.number_field.number_field import QuadraticField
+    K = QuadraticField(-1, 'I', embedding=CC.gen(), latex_name='i')
+    pynac_I = K.gen()
+    ginac_pyinit_I(pynac_I)
+    I = new_Expression_from_GEx(ring.SR, g_I)
+
+```
+The then set `GiNaC::I` is subsequently referenced via its `g_I` alias as argument to a call to `new_Expression_from_GEx`. The so created expression is then referenced by the Python global `I`.
+Question: `numeric` is not a subclass of `ex`. So why and how can `g_I` stand as an `ex`?
 ```
 tmp K.gen() ---> tmp pynac_I ---> global GiNaC::I (INCREF)
-global GiNaC::I (INCREF) <--- "GEx g_I" decl. <--- global sage.I
+global GiNaC::I <--- "GEx g_I" decl. <--- global sage.I
 ```
 The relevant part of the `symbolic/ginac.pxd` declaration file:
 ```
@@ -38,4 +53,21 @@ The relevant part of the `symbolic/ginac.pxd` declaration file:
             (void *mem, GSymbol m) except +
     GEx* GEx_construct_ex "Construct_p<ex, ex>" (void *mem, GEx m) except +
 ```
-The destruction of the `numeric` part of `GiNaC::I` on Pynac shutdown signals to the Python GC. However, what happens when `Sage.I` gets destroyed? 
+The destruction of the `numeric` part of `GiNaC::I` on Pynac shutdown signals to the Python GC. However, what happens when `Sage.I` gets destroyed? Note that `GEx_construct_ex` and `GEx_destruct` map (via `sage/ext/ccobject.h`) to `ex::ex(const ex&)` and `ex::~ex()` respectively, so the `GEx` part of `sage.Expression` properly relies on GiNaC's ctors and dtors. Now the creation and destruction of `Expression`s looks like this:
+```
+(class Expression:)
+    def __init__(self, SR, x=0):
+        self._parent = SR
+        cdef Expression exp = self.coerce_in(x)
+        GEx_construct_ex(&self._gobj, exp._gobj)
+
+    def __dealloc__(self):
+        GEx_destruct(&self._gobj)
+    
+cdef Expression new_Expression_from_pyobject(parent, x):
+     cdef GEx exp
+     GEx_construct_pyobject(exp, x)
+     return new_Expression_from_GEx(parent, exp)
+
+
+```
