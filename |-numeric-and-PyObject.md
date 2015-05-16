@@ -23,8 +23,19 @@ No smart pointers are used to hold PyObjects. With `PY_INCREF` and `PY_DECREF` P
 An interesting case are the non-temporary numerics in `numeric.cpp`.
 
 ### `I`
-The `I` numeric is accessible Pynac-widely. It gets initialized on startup in `ginac_pyinit_I()` which is called from `sage/symbolic/pynac.pyx:init_pynac_I()` with the temporary `pynac_I` as argument. The then set `GiNaC::I` is subsequently referenced as `g_I` as argument to a call to `new_Expression_from_GEx`. The so created expression is then referenced by the Python global `I`. From 
+The `I` numeric is accessible Pynac-widely. It gets initialized on startup in `ginac_pyinit_I()` which is called from `sage/symbolic/pynac.pyx:init_pynac_I()` with the temporary `pynac_I` as argument. The then set `GiNaC::I` is subsequently referenced as `g_I` as argument to a call to `new_Expression_from_GEx`. The so created expression is then referenced by the Python global `I`.
 ```
-tmp K.gen() ---> tmp pynac_I ---> global GiNaC::I (INCREF) <--- global GEx g_I <--- global sage.I
+tmp K.gen() ---> tmp pynac_I ---> global GiNaC::I (INCREF)
+global GiNaC::I (INCREF) <--- "GEx g_I" decl. <--- global sage.I
 ```
-The destruction of the `numeric` part of `GiNaC::I` on library shutdown signals to the Python GC.
+The relevant part of the `symbolic/ginac.pxd` declaration file:
+```
+    GEx g_I "I"
+
+    # Destructor and constructor
+    void GEx_destruct "Destruct<ex>"(GEx *mem) except +
+    GEx* GEx_construct_symbol "Construct_p<ex, symbol>" \
+            (void *mem, GSymbol m) except +
+    GEx* GEx_construct_ex "Construct_p<ex, ex>" (void *mem, GEx m) except +
+```
+The destruction of the `numeric` part of `GiNaC::I` on Pynac shutdown signals to the Python GC. However, what happens when `Sage.I` gets destroyed? 
