@@ -1,8 +1,8 @@
 ### pynac-0.3.8 (May 18, 2015)
 * several `abs()` additions and fixes
 * pynac now compiles with Python3 headers too
-* from GiNaC: power::expand() (x*p)^c -> x^c * p^c, if p>0
-* merge numeric and Number_T classes
+* from GiNaC: `power::expand()` `(x*p)^c` -> `x^c * p^c`, if `p`>0
+* merge `numeric` and `Number_T` classes
 
 ### pynac-0.3.7 (May 04, 2015)
 * unhandled print order comparisons now call generic code instead of throwing exceptions
