@@ -1,3 +1,5 @@
+(This page describes the situation before 83b4248 but still contains some valid information)
+
 The class `Number_T` was introduced in the fork from GiNaC. It allows initializing `number` with any object, notably (and the only used at the moment) `PyObject`s. There exists code for C `LONG` and `DOUBLE` but it is planned to interface with libgmp and libmpfr, respectively. So every `numeric` has a `Number_T` field named `value`, and this has a `v` union field with the value.
 
 ### `Number_T` methods
