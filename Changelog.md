@@ -1,3 +1,12 @@
+### pynac-0.4.0 (May 28, 2015)
+* requires >=gcc-4.6 or equivalent with `-std=c++11`
+* C++11:
+ * manual switch from `auto_ptr` to `unique_ptr`
+ * applied clang-modernize to use `auto`, `nullptr`, range-based loops, pass-by-value via `move`
+
+### pynac-0.3.9 (May 28, 2015)
+* fix Python includes
+
 ### pynac-0.3.8 (May 18, 2015)
 * several `abs()` additions and fixes
 * pynac now compiles with Python3 headers too
