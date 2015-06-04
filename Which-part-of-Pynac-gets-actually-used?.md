@@ -26,15 +26,4 @@ Additionally,
  * `symmetry` is handled once only in `function.cpp` and used in `indexed`
  * `ncmul` and `matrix` are handled in `ex`, `add`, `mul`, `power`, `normal` too, potentially slowing down the code for no reason
 
-So, effectively the following unreferred to files could be deleted right away:
- * [color.h](https://github.com/pynac/pynac/blob/master/ginac/color.h)
- * [color.cpp](https://github.com/pynac/pynac/blob/master/ginac/color.cpp)
- * [excompiler.h](https://github.com/pynac/pynac/blob/master/ginac/excompiler.h)
- * [extern_templates.h](https://github.com/pynac/pynac/blob/master/ginac/extern_templates.h)
- * [hash_map.h](https://github.com/pynac/pynac/blob/master/ginac/hash_map.h)
- * [input_lexer.h](https://github.com/pynac/pynac/blob/master/ginac/input_lexer.h)
- * [input_lexer.cc](https://github.com/pynac/pynac/blob/master/ginac/input_lexer.cc)
- * [input_lexer.ll](https://github.com/pynac/pynac/blob/master/ginac/input_lexer.ll)
- * [structure.h](https://github.com/pynac/pynac/blob/master/ginac/structure.h)
- * [templates.h](https://github.com/pynac/pynac/blob/master/ginac/templates.h)
- * [templates.cpp](https://github.com/pynac/pynac/blob/master/ginac/templates.cpp)
+So, effectively a bunch of unreferred to files could be deleted right away (deleted in pynac-0.4.1, see [this page to access them](https://github.com/pynac/pynac/wiki/%7C-links-to-deleted-files).
