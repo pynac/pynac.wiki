@@ -1,3 +1,13 @@
+### pynac-0.4.1 (Jun 10, 2015)
+* abs() expansion
+* function::info()
+* from GiNaC: Fix `pow(+(...),2).expand()`
+* remove some unused files and other cleanup; add missing autoconf macro;
+* C++11:
+ * more auto instead of iterator declarations
+ * get usage of smart pointers right
+ * more range-based loop modernization
+
 ### pynac-0.4.0 (May 28, 2015)
 * requires >=gcc-4.6 or equivalent with `-std=c++11`
 * C++11:
