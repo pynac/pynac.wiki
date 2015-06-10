@@ -1,6 +1,6 @@
 ### pynac-0.4.1 (Jun 10, 2015)
-* abs() expansion
-* function::info()
+* `abs()` expansion
+* `function::info()`
 * from GiNaC: Fix `pow(+(...),2).expand()`
 * remove some unused files and other cleanup; add missing autoconf macro;
 * C++11:
