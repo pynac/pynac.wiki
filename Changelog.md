@@ -1,13 +1,13 @@
 ### pynac-0.4.2 (Jul 11, 2015)
 * better arithmetic with positive characteristic ring elements
-* fix is_zero bug, affecting comparisons
+* fix `is_zero` bug, affecting comparisons
 * better nonnumeric comparisons with infinity
 * add integer domain, propagate to symbol info
 * add inexact flag for possible expansions / FP simplifications
 
 ### pynac-0.3.9.2 (Jul 11, 2015)
 * better arithmetic with positive characteristic ring elements
-* fix is_zero bug, affecting comparisons
+* fix `is_zero` bug, affecting comparisons
 * better nonnumeric comparisons with infinity
 * add integer domain, propagate to symbol info
 
