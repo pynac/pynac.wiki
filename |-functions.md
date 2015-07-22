@@ -1,0 +1,44 @@
+GiNaCs `functions.cpp` was heavily modified with Pynac. The prototypes with up to 14 arguments were reduced to three and Python function flags added. Python functions look ike this:
+```
+$2 = (const GiNaC::function_options &) @0x1a137e0: {
+  name = "bessel_J", 
+  TeX_name = "{\\rm bessel_J}", 
+  nparams = 2, 
+  eval_f = 0x7fffc90a99b0, 
+  evalf_f = 0x7fffc90a99b0, 
+  conjugate_f = 0x0, 
+  real_part_f = 0x0, 
+  imag_part_f = 0x0, 
+  derivative_f = 0x7fffc90a99b0, 
+  power_f = 0x0, 
+  series_f = 0x0, 
+  subs_f = 0x7ffff7d90c40 <_Py_ZeroStruct>, 
+  print_dispatch_table = std::vector of length 0, capacity 0, 
+  evalf_params_first = true, 
+  apply_chain_rule = true, 
+  use_return_type = false, 
+  return_type = 32767, 
+  return_type_tinfo = 0x0, 
+  use_remember = false, 
+  remember_size = 32767, 
+  remember_assoc_size = 0, 
+  remember_strategy = 0, 
+  eval_use_exvector_args = false, 
+  evalf_use_exvector_args = false, 
+  conjugate_use_exvector_args = false, 
+  real_part_use_exvector_args = false, 
+  imag_part_use_exvector_args = false, 
+  derivative_use_exvector_args = false, 
+  power_use_exvector_args = false, 
+  series_use_exvector_args = false, 
+  print_use_exvector_args = false, 
+  python_func = 35, 
+  functions_with_same_name = 1, 
+  symtree = {
+    bp = {
+      p = 0x1653bd0
+    }
+  }
+}
+```
+The Python flags are set in Python, of course. There is no special handling of these functions in Pynac, all calls to class methods eventually delegate to their Python counterparts (except for debug printing).
