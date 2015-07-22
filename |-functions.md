@@ -1,4 +1,4 @@
-GiNaCs `functions.cpp` was heavily modified with Pynac. The prototypes with up to 14 arguments were reduced to three and Python function flags added. Python functions look ike this:
+GiNaCs `functions.cpp` was heavily modified with Pynac. The prototypes with up to 14 arguments were reduced to three,. and Python function flags were added. Python functions look like this:
 ```
 $2 = (const GiNaC::function_options &) @0x1a137e0: {
   name = "bessel_J", 
