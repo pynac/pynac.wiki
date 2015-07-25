@@ -1,7 +1,7 @@
 The original Sage adaptation of the Symbench problems did not assess which parts of Sage were responsible for the time spent on the tasks. But such an assessment is necessary before we can create a Pynac-specific benchmark suite. Moreover it can identify hotspots where moving of functionality to Pynac can be worthwhile regarding performance.
 
 http://wiki.sagemath.org/symbench
-The numbers given there are for Sage version around 4.3.
+The numbers given there are for Sage version around 4.3. The timings here are for Sage-6.8 with Pynac-0.4.2.
 
 ### R1
 ```
@@ -56,3 +56,15 @@ CPU times: user 1.29 s, sys: 79 ms, total: 1.37 s
 Wall time: 1.28 s
 ```
  * Python 80%, Pynac 2.5%
+
+### R4 and R5
+have nothing to do with Pynac
+
+### R6
+
+```
+sage: %timeit sum(((x+sin(i))/x+(x-sin(i))/x).rational_simplify() for i in xrange(100))
+1 loops, best of 3: 211 ms per loop
+```
+(compared with 2s)
+ * libecl 43%, Python 33%, libgc 10%, Pynac 0.07%
