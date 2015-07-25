@@ -16,3 +16,27 @@ This is already interesting because the time given originally (`CPU 0.11 s, Wall
  * Python: 80%, libc 8%, Pynac 0.8%
 
 ### R2
+
+```
+def hermite(n,y):
+  if n == 1: return 2*y
+  if n == 0: return 1
+  return expand(2*y*hermite(n-1,y) - 2*(n-1)*hermite(n-2,y))
+
+time hermite(15,var('y',ns=1))
+///
+32768*y^15 - 1720320*y^13 + 33546240*y^11 - 307507200*y^9 +
+1383782400*y^7 - 2905943040*y^5 + 2421619200*y^3 - 518918400*y
+```
+Results haven't changed much (from 0.25s to 0.11s).
+ * Python: 80%, libc 8%, Pynac 0.9%
+Maxima's `hermite` is much faster than the self-defined function. This is of course an algorithmic advantage.
+```
+(fresh Sage)
+sage: %timeit hermite(15, polygen(ZZ))
+1000 loops, best of 3: 1.27 ms per loop
+sage: %timeit hermite(15, x)
+1000 loops, best of 3: 1.43 ms per loop
+```
+ * libecl 43%, Python 33%, libgc 10%
+
