@@ -1,7 +1,9 @@
-The original Sage adaptation of the Symbench problems did not assess which parts of Sage were responsible for the time spent on the tasks. But such an assessment is necessary before we can create a Pynac-specific benchmark suite. Moreover it can identify hotspots where moving of functionality to Pynac can be worthwhile regarding performance.
+The original Sage adaptation of the Symbench problems did not assess which parts of Sage were responsible for the time spent on the tasks. But such an assessment is necessary before we can create a Pynac-specific benchmark suite. Moreover it can identify hotspots where moving of more functionality to Pynac can be worthwhile regarding performance.
 
 http://wiki.sagemath.org/symbench
-The numbers given there are for Sage version around 4.3. The timings here are for Sage-6.8 with Pynac-0.4.2.
+The numbers given there are for Sage version around 4.3. The timings here are for Sage-6.8 with Pynac-0.4.2 (compiled with `-g`) on an AMD Phenom 3GHz. So we can see the impact of the Pynac introduction on Sage, but sometimes also of later regressions (e.g. `R1`).
+
+Additionally, for every case relevant to Pynac we give the time percentages of selected ELF parts of Sage, extracted from callgrind output. Almost always Pynac is in the lower 1-digit range or below 1%. This shows optimization of Pynac is not really urgent. Rather, Sage/Python is the problem.
 
 ### R1
 ```
@@ -68,3 +70,34 @@ sage: %timeit sum(((x+sin(i))/x+(x-sin(i))/x).rational_simplify() for i in xrang
 ```
 (compared with 2s)
  * libecl 43%, Python 33%, libgc 10%, Pynac 0.07%
+
+### R7
+
+```
+f = x^24+34*x^12+45*x^3+9*x^18 +34*x^10+ 32*x^21
+sage: time a = [f.subs(x==random()) for _ in xrange(10^4)]
+CPU times: user 710 ms, sys: 29 ms, total: 739 ms
+Wall time: 678 ms
+```
+(compared with 12s)
+ * Python 72%, libc 10%, Pynac 3.5% (`symbol::symbol`,`power::eval`,`Integer(long const&)`)
+
+### R8
+
+```
+def right(f,a,b,n):
+   Deltax = (b-a)/n; c=a; est=0
+   for i in range(n):
+       c += Deltax
+       est += f(c)
+   return est*Deltax
+
+var('x')
+time right(x^2,0,5,10^4)
+///
+66676667/1600000
+CPU times: user 305 ms, sys: 18 ms, total: 323 ms
+Wall time: 301 ms
+```
+(compared to 1.5s)
+ * Python 75%, libc 10%, Pynac 0.8%
