@@ -42,3 +42,17 @@ sage: %timeit hermite(15, x)
  * libecl 43%, Python 33%, libgc 10%
 
 ### R3
+
+```
+var('x,y,z')
+f = x+y+z
+time a = [bool(f==f) for _ in range(10)]
+```
+This has gotten faster with Pynac, and is not very representative so we modify it a bit
+```
+sage: f = x+y+z
+sage: time a = [bool(f*f==f**2) for _ in range(10000)]
+CPU times: user 1.29 s, sys: 79 ms, total: 1.37 s
+Wall time: 1.28 s
+```
+ * Python 80%, Pynac 2.5%
