@@ -30,7 +30,8 @@ time hermite(15,var('y',ns=1))
 ```
 Results haven't changed much (from 0.25s to 0.11s).
  * Python: 80%, libc 8%, Pynac 0.9%
-Maxima's `hermite` is much faster than the self-defined function. This is of course an algorithmic advantage.
+
+Maxima's `hermite` is much faster than the self-defined function. This is of course an algorithmic advantage and can only be improved by implementing that algorithm, preferably in our own symbolic version of `hermite`.
 ```
 (fresh Sage)
 sage: %timeit hermite(15, polygen(ZZ))
@@ -40,3 +41,4 @@ sage: %timeit hermite(15, x)
 ```
  * libecl 43%, Python 33%, libgc 10%
 
+### R3
