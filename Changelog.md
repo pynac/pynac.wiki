@@ -1,3 +1,17 @@
+### pynac-0.4.3 (Jul 31, 2015)
+* better decisions through more info flags and logic
+* return "not implemented" and "undecidable" for some decisions
+* fix performance issue with real/imag of powers
+* more rational multiples of pi as argument to sin,cos,tan expanded
+* remove realsymbol and possymbol
+
+### pynac-0.3.9.3 (Jul 31, 2015)
+* fix regression in arithmetic with positive characteristic ring elements
+* better decisions through more info flags and logic
+* return "not implemented" and "undecidable" for some decisions
+* fix performance issue with real/imag of powers
+* more rational multiples of pi as argument to sin,cos,tan expanded
+
 ### pynac-0.4.2 (Jul 11, 2015)
 * better arithmetic with positive characteristic ring elements
 * fix `is_zero` bug, affecting comparisons
