@@ -112,3 +112,4 @@ Wall time: 42.7 ms
 ```
 So that's much better than the pre-Pynac result of 2.76 s.
  * libc 33%, Pynac 32%, libstdc++ 21%
+Here most of libc is in `strcmp` and `malloc/free`, most of libstdc++ is in `dynamic_cast` and most of Pynac is in construction of `expairseq`s and `eval` and `compare` functions.
