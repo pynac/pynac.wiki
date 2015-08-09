@@ -3,7 +3,7 @@ The original Sage adaptation of the Symbench problems did not assess which parts
 http://wiki.sagemath.org/symbench
 The numbers given there are for Sage version around 4.3. The timings here are for Sage-6.8 with Pynac-0.4.2 (compiled with `-g`) on an AMD Phenom 3GHz. So we can see the impact of the Pynac introduction on Sage, but sometimes also of later regressions (e.g. `R1`).
 
-Additionally, for every case relevant to Pynac we give the time percentages of selected ELF parts of Sage, extracted from callgrind output. Almost always Pynac is in the lower 1-digit range or below 1%. This shows optimization of Pynac is not really urgent. Rather, Sage/Python is the problem.
+Additionally, for every case relevant to Pynac we give the time percentages of selected ELF parts of Sage, extracted from callgrind output. Almost always Pynac is in the 1-digit range. This shows optimization of Pynac is not really urgent. Rather, Sage/Python is the problem.
 
 ### R1
 ```
