@@ -3,7 +3,7 @@ The original Sage adaptation of the Symbench problems did not assess which parts
 http://wiki.sagemath.org/symbench
 The numbers given there are for Sage version around 4.3. The timings here are for Sage-6.8 with Pynac-0.4.2 (compiled with `-g`) on an AMD Phenom 3GHz. So we can see the impact of the Pynac introduction on Sage, but sometimes also of later regressions (e.g. `R1`).
 
-Additionally, for every case relevant to Pynac we give the time percentages of selected ELF parts of Sage, extracted from callgrind output. Almost always Pynac is in the 1-digit range. This shows optimization of Pynac is not really urgent. Rather, Sage/Python is the problem.
+Additionally, for every case relevant to Pynac we give the time percentages of selected ELF parts of Sage, extracted from callgrind output. Almost always Pynac is in the 1-digit range. This shows optimization of Pynac per se is not really urgent. Rather, its Sage/Python interface is the problem.
 
 ### R1
 ```
@@ -112,4 +112,10 @@ Wall time: 42.7 ms
 ```
 So that's much better than the pre-Pynac result of 2.76 s.
  * libc 33%, Pynac 32%, libstdc++ 21%
-Here most of libc is in `strcmp` and `malloc/free`, most of libstdc++ is in `dynamic_cast` and most of Pynac is in construction of `expairseq`s and `eval` and `compare` functions.
+Here most of libc is in `strcmp` and `malloc/free`, most of libstdc++ is in `dynamic_cast` and most of Pynac is in construction of `expairseq`s and `eval` and `compare` functions. This is a good example for the fact that Python numerics are not always slowing down Pynac.
+
+### kane3diff
+This is an interesting one.
+ * https://github.com/sympy/symengine/pull/580 (`kane3.py`)
+ * https://github.com/certik/symengine/pull/10#issuecomment-129199481
+The results for directly comparing runtimes with symengine are in the latter link. Callgrind shows no obious culprit. Dynamic casts take 6% of the time, much less than in the previous benchmark. 
