@@ -17,6 +17,12 @@ real(f(f(f(f(f(f(f(f(f(f(i/2)))))))))))
 This is already interesting because the time given originally (`CPU 0.11 s, Wall: 0.34 s`) is so much faster than what we get with 6.8 (`user 10min 4s, sys: 2.94 s`). Profiling shows that 80% of the time is spent in Python.
  * Python: 75%, libc 9%, Pynac 1.3%
 
+Fixed in https://github.com/pynac/pynac/issues/82, where we have
+```
+sage: %timeit t=real(f(f(f(f(f(f(f(f(f(f(i/2)))))))))))
+10 loops, best of 3: 22.2 ms per loop
+```
+
 ### R2
 
 ```
