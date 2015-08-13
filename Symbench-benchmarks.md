@@ -118,4 +118,4 @@ Here most of libc is in `strcmp` and `malloc/free`, most of libstdc++ is in `dyn
 This is an interesting one.
  * https://github.com/sympy/symengine/pull/580 (`kane3.py`)
  * https://github.com/certik/symengine/pull/10#issuecomment-129199481
-The results for directly comparing runtimes with symengine are in the latter link. Callgrind shows no obious culprit. Dynamic casts take 6% of the time, much less than in the previous benchmark. 
+The results for directly comparing runtimes with symengine are in the latter link. Callgrind shows no obious culprit. Dynamic casts take 6% of the time, much less than in the previous benchmark; the single reason is unnecessary usage of `is_a<T>` instead of `is_exactly_a<T>`.
