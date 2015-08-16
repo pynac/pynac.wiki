@@ -118,10 +118,13 @@ Wall time: 42.7 ms
 ```
 So that's much better than the pre-Pynac result of 2.76 s.
  * libc 33%, Pynac 32%, libstdc++ 21%
-Here most of libc is in `strcmp` and `malloc/free`, most of libstdc++ is in `dynamic_cast` and most of Pynac is in construction of `expairseq`s and `eval` and `compare` functions. This is a good example for the fact that Python numerics are not always slowing down Pynac.
+Here most of libc is in `strcmp` and `malloc/free`, most of libstdc++ is in `dynamic_cast` and most of Pynac is in construction of `expairseq`s and `eval` and `compare` functions. This is a good example for the fact that Python numerics are not always slowing down Pynac. With ticket #86 there is now
+`Wall time: 29.9 ms`
+ * Pynac 47.5%, libc 25%, Python 16.6%
 
 ### kane3diff
 This is an interesting one.
  * https://github.com/sympy/symengine/pull/580 (`kane3.py`)
  * https://github.com/certik/symengine/pull/10#issuecomment-129199481
-The results for directly comparing runtimes with symengine are in the latter link. Callgrind shows no obious culprit. Dynamic casts take 6% of the time, much less than in the previous benchmark; the single reason is unnecessary usage of `is_a<T>` instead of `is_exactly_a<T>`.
+The results for directly comparing runtimes with symengine are in the latter link. Callgrind shows no obious culprit. Dynamic casts take 6% of the time, much less than in the previous benchmark; the single reason is unnecessary usage of `is_a<T>` instead of `is_exactly_a<T>`. But with ticket #86 this is reduced to zero.
+ * Python 58%, Pynac 16.7%, libc 11.3%
