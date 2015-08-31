@@ -36,9 +36,11 @@ time hermite(15,var('y',ns=1))
 32768*y^15 - 1720320*y^13 + 33546240*y^11 - 307507200*y^9 +
 1383782400*y^7 - 2905943040*y^5 + 2421619200*y^3 - 518918400*y
 ```
-Results haven't changed much (from 0.25s to 0.11s).
- * Python: 52%, libc 16%, Pynac 7.5%
-
+This seems to have gotten a boost from the GMP introduction (from 0.25s).
+```
+sage: %timeit hermite(15, x)
+10 loops, best of 3: 51.8 ms per loop
+```
 Maxima's `hermite` is much faster than the self-defined function. This is of course an algorithmic advantage and can only be improved by implementing that algorithm, preferably in our own symbolic version of `hermite`.
 ```
 (fresh Sage)
@@ -47,7 +49,6 @@ sage: %timeit hermite(15, polygen(ZZ))
 sage: %timeit hermite(15, x)
 1000 loops, best of 3: 1.43 ms per loop
 ```
- * libecl 43%, Python 33%, libgc 10%
 
 ### R3
 
@@ -63,7 +64,11 @@ sage: time a = [bool(f*f==f**2) for _ in range(10000)]
 CPU times: user 1.29 s, sys: 79 ms, total: 1.37 s
 Wall time: 1.28 s
 ```
- * Python 77%, Pynac 4%
+This got faster too with GMP:
+```
+sage: %timeit a = [bool(f*f==f**2) for _ in range(10000)]
+1 loops, best of 3: 320 ms per loop
+```
 
 ### R4 and R5
 have nothing to do with Pynac
@@ -128,3 +133,6 @@ This is an interesting one.
  * https://github.com/certik/symengine/pull/10#issuecomment-129199481
 The results for directly comparing runtimes with symengine are in the latter link. Callgrind shows no obious culprit. Dynamic casts take 6% of the time, much less than in the previous benchmark; the single reason is unnecessary usage of `is_a<T>` instead of `is_exactly_a<T>`. But with ticket #86 this is reduced to zero.
  * Python 58%, Pynac 16.7%, libc 11.3%
+At this stage we get 760ms for `t = s.diff(syms[5])`.
+After GMP introduction (#7) this is down to 260ms.
+After avoidance of numeric creation (#91) this is 210ms.
