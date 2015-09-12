@@ -1,3 +1,9 @@
+### pynac-0.3.9.3 (Sep 12, 2015)
+* revert math. logic changes for now (they are still in master)
+* fix regression with rational multiples of pi
+* fix `dbgprinttree()` of functions
+* performance fixes
+
 ### pynac-0.4.3 (Jul 31, 2015)
 * better decisions through more info flags and logic
 * return `not implemented` and `undecidable` for some decisions
