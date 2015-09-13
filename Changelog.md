@@ -1,4 +1,4 @@
-### pynac-0.3.9.4 (Sep 12, 2015)
+### pynac-0.3.9.5 (Sep 13, 2015)
 * revert math. logic changes for now (they are still in master)
 * fix regression with rational multiples of pi
 * fix `dbgprinttree()` of functions
