@@ -1,3 +1,17 @@
+### pynac-0.5.0 (Oct 16, 2015)
+* libgmp `bigint`s and `bigrat`s instead of `ZZ` and `QQ` Python objects
+* assumptions/domains can influence Pynac computation
+(changes versus 0.3.9.5 following)
+* C++11 results in better code readability
+* better decisions through more info flags and logic
+* return `not implemented` and `undecidable` for some decisions
+* add inexact flag for possible expansions / FP simplifications
+* `abs()` expansion
+* `function::info()`
+* from GiNaC: Fix `pow(+(...),2).expand()`
+* remove some unused files and other cleanup; add missing autoconf macro;
+* some older memleaks closed
+
 ### pynac-0.3.9.5 (Sep 13, 2015)
 * revert math. logic changes for now (they are still in master)
 * fix regression with rational multiples of pi
