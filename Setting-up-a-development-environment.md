@@ -24,7 +24,8 @@ After having changed Pynac to your liking you want to test it inside the newest 
 3. `cd` to `$SAGE_ROOT` and:
 ```
 user@host: ./sage -sh sage-fix-pkg-checksums
-user@host: ./sage -f pynac
+user@host: ./configure
+user@host: ./sage -p pynac
 user@host: make
 user@host: ./sage -tp -a
 ```
