@@ -1,3 +1,6 @@
+### pynac-0.5.1 (Nov 25, 2015)
+* bugfix release
+
 ### pynac-0.5.0 (Oct 16, 2015)
 * libgmp `bigint`s and `bigrat`s instead of `ZZ` and `QQ` Python objects
 * assumptions/domains can influence Pynac computation
