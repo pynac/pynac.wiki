@@ -1,4 +1,4 @@
-### pynac-0.5.1 (Nov 25, 2015)
+### pynac-0.5.2 (Nov 27, 2015)/pynac-0.5.1 (Nov 25, 2015)
 * bugfix release
 
 ### pynac-0.5.0 (Oct 16, 2015)
