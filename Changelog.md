@@ -1,3 +1,6 @@
+### pynac-0.5.3 (Dec 18, 2015)
+* fix gmp linking and .pc file
+
 ### pynac-0.5.2 (Nov 27, 2015)/pynac-0.5.1 (Nov 25, 2015)
 * bugfix release
 
