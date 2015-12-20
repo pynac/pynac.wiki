@@ -42,3 +42,8 @@ $2 = (const GiNaC::function_options &) @0x1a137e0: {
 }
 ```
 The Python flags are set in Python, of course. There is no special handling of these functions in Pynac, all calls to class methods eventually delegate to their Python counterparts (except for debug printing).
+
+The way Pynac recognizes a Python function is by looking if its serial number is greater than the largest serial number of a registered GiNaC function. This works because all GiNaC functions are initialized first. The largest serial number of a GiNaC function is read from the `py_funcs.py_get_ginac_serial()` which reads and sets it from the size of Pynac's `registered_functions()` before all Python functions are initialized.
+`registered_functions()` returns the global function registry which is a `std::vector<function_options>`, see the list above for the `Bessel_J` entry.
+
+All functions have a Python class of type `sage.symbolic.function.Function` which is the interface to the user. When initializing the interface in the same Python constructor the global function registry (which already contains the GiNaC functions) is queried through GiNaC's `function::find_function()` which simply matches against function name plus number of parameters. This means adding a GiNaC function implementation for an existing Python function will completely override the Python class.
