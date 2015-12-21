@@ -60,7 +60,7 @@ sin = Function_sin()
 
 Evaluation of many GiNaC functions of `numeric arguments` runs through an additional Python layer, even for arguments that are not Python types. Arguments are converted back to Python by the `PY_RETURN` macros in `numeric.cpp` (this is the status in 2015-Dec):
 ```
-sage: sin(1/2)                        # Arg conversion to Sage rational
+sage: sin(1/2).n()                    # Arg conversion to Sage rational
 sage.symbolic.functions...sin.evalf() 
 GiNaC::sin_evalf()                    # conversion to MPQ big rational
 GiNaC::numeric::sin()                 # conversion to Sage rational
@@ -70,5 +70,6 @@ sage.symbolic.pynac...py_sin()        # conversion to Sage MPFR 53-bit real
 GiNaC::numeric::sin()
 GiNaC::sin_evalf()
 sage.symbolic.functions...sin.evalf()
-sage: sin(1/2)                        # Output of result
+0.479425538604203                      # Output of result
 ```
+Since 85% of `sin_evalf()` time is spent in `mpfr_sin()` there is no point in removing the additional Python layer in `py_sin()`. Note also that the construction of the expression `sin(1/2)` as an `ex` can take considerably more time than computing the result.
