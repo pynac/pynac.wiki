@@ -1,3 +1,17 @@
+### pynac-0.5.4 (Jan 1, 2016)
+* fix expansion of `abs(power)`
+* fix a wrong function option with `zeta/zeta2`
+* fix wrong formula for `tan(...).imag()`
+* fix `mpq_pythonhash`
+* change hash type to `int64_t`
+* expand `exp(m/n*pi*I)` with trig functions if they can be expanded
+* start changing libtool version with each release
+* performance: in `exp_eval` check for `Pi` and `I` before trying to divide
+* performance: much less canonicalizations of GMP rationals
+* performance: cache pseries coeff accesses in `pseries::mul_series`
+* performance: `GinacFunction`s for `cot/acot`
+* C++11: add `override` where possible
+
 ### pynac-0.5.3 (Dec 18, 2015)
 * fix gmp linking and .pc file
 
