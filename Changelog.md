@@ -1,3 +1,6 @@
+### pynac-0.6.0 (Jan 2, 2016)
+* backward-incompatible interface change
+
 ### pynac-0.5.4 (Jan 1, 2016)
 * fix expansion of `abs(power)`
 * fix a wrong function option with `zeta/zeta2`
