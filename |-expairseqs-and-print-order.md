@@ -11,5 +11,15 @@ const epvector & mul::get_sorted_seq() const
         return expairseq::get_sorted_seq();
 }
 ```
-The `std::binary_function<ex, ex, bool>` called by `operator()` of `print_order_pair*` are defined in `order.cpp`.
+The comparison functions of type `std::binary_function<ex, ex, bool>` called by `partial_sort_copy` are defined as `operator()` of `print_order_pair*` in the file `order.cpp`, e.g.:
+```
+bool print_order_pair_mul::operator() (const expair &lhex, const expair &rhex) const
+{
+        int cmpval = print_order_mul().compare(lhex.rest, rhex.rest);
+        if (cmpval != 0) {
+                return cmpval == 1;
+        }
+        return compare_degrees(lhex, rhex);
+}
+```
 
