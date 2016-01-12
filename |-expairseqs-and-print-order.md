@@ -22,4 +22,7 @@ bool print_order_pair_mul::operator() (const expair &lhex, const expair &rhex) c
         return compare_degrees(lhex, rhex);
 }
 ```
-
+Comparison of different types in the end is done in `print_order::compare`, a case list
+ * returning values directly
+ * calling specific member functions
+ * or calling `generic_compare` which is hardwired to `{ return 1; }`
