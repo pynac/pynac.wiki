@@ -1,3 +1,11 @@
+### pynac-0.6.1 (Jan 23, 2016)
+* Stieltjes constant function
+* `zeta` expansion at 1 using `stieltjes()` (thanks Benjamin Hackl)
+* fix hashing of infinities
+* fix `exp` and `atan` of `oo`
+* fix `pseries` print order
+* speedups and fixes from GiNaC
+
 ### pynac-0.6.0 (Jan 2, 2016)
 * backward-incompatible interface change
 
