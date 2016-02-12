@@ -4,6 +4,7 @@ In Sage, `Expression::series()` in `symbolic/expression.pyx` is the starting poi
 
  * the `add`, `mul`, `power`, `symbol`, `integral` members perform operations on `epvector` and call the `pseries` constructor with it and with the `relation` from above. The constructor just sets the variables.
  * `pseries` handles calls on itself, i.e. the series operation on series objects
+ * `fderivative` just calls `basic::series`, i.e. expansion by differentiation
  * not all basic and special functions have associated series functions. They check for poles and sometimes create their own `pseries`. Where differentiation suffices, they throw a `do_taylor()` exception which is caught in `function.cpp` and immediately delegated to `basic::series()` in `pseries.cpp`. This is the default if no `series()` member of the function exists.
    * `tan_series` calls `sin(ex)/cos(ex)` for poles
    * `cot_series` calls `cos(ex)/sin(ex)` for poles
@@ -13,3 +14,7 @@ In Sage, `Expression::series()` in `symbolic/expression.pyx` is the starting poi
    * `tanh_series` uses `sinh(x)/cosh(x)` on poles
    * `zeta1_series` handles the pole
    * `gamma`, `tgamma`, `beta`, `psi1`, `psi2` handle their poles
+   * `step`, `csgn`, `eta` always create their own `pseries` without `do_taylor`
+   * `li2_series` handles poles, branch points, and branch cuts
+   * `Order_series` just wraps the object in a `pseries`
+  Everything else, as said above, works through differentiation.
