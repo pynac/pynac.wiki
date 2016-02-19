@@ -24,12 +24,11 @@ After having changed Pynac to your liking you want to test it inside the newest 
 3. `cd` to `$SAGE_ROOT` and:
 ```
 user@host: ./sage -sh sage-fix-pkg-checksums
-user@host: ./configure
 user@host: ./sage -p pynac
 user@host: make
 user@host: ./sage -tp -a
 ```
-If no doctests fail you're ready to go!
+If no doctests fail you're ready to go! Instead of `make` which also builds the full documentation you might want to use `make start` if you are not interested in that.
 
 
 (Previously the install instructions went like this:)
