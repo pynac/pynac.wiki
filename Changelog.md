@@ -1,3 +1,7 @@
+### pynac-0.6.2 (Feb 22, 2016)
+* fix bugs in zeta series and powers of series
+* performance: GiNaC functions for sec/csc/asec/acsc
+
 ### pynac-0.6.1 (Jan 23, 2016)
 * Stieltjes constant function
 * `zeta` expansion at 1 using `stieltjes()` (thanks Benjamin Hackl)
