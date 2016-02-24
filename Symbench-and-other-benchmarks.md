@@ -136,3 +136,14 @@ The results for directly comparing runtimes with symengine are in the latter lin
 At this stage we get 760ms for `t = s.diff(syms[5])`.
 After GMP introduction (#7) this is down to 260ms.
 After avoidance of numeric creation (#91) this is 210ms.
+
+### expand2
+```
+sage: var('x y z w')
+(x, y, z, w)
+sage: e = (x+y+z+w)^15
+sage: _ = (e*(e+w)).expand()
+```
+Another one from SymEngine which is 3.5x faster on this with Sage <7.1.
+
+About half is Pynac, another half libc. This appears to be able to profit from hardware integers (mpz allocation, #89) but everything else is distributed. 
