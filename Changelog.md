@@ -1,7 +1,7 @@
 ### pynac-0.6.3 (Feb 29, 2016)
-* fix Re/Im(tanh); see Sage ticket 20098
-* sin/cos/tan of numeric: reduce mod 2*pi
-* exp of numeric: reduce mod 2*pi*I
+* fix `Re/Im(tanh)`; see Sage ticket 20098
+* sin/cos/tan of numeric: reduce mod `2*pi`
+* exp of numeric: reduce mod `2*pi*I`
 * performance: speed up sin/cos/tan/cot/coth evaluation
 
 ### pynac-0.6.2 (Feb 22, 2016)
