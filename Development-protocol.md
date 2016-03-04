@@ -8,9 +8,10 @@ In particular:
 ### Pull requests and the release cycle
  * Pull requests must compile without warning to be accepted.
  * Make sure your master branch is up-to-date so that fixes from other developers are applied.
- * There is a branch at https://github.com/pynac/sage which contains modifications to SageMath's source code and/or documentation such that the current development version of pynac passes all of SageMath's doctests.
+ * There is a branch at https://github.com/pynac/sage which contains modifications to SageMath's source code and/or documentation such that (ideally) the current development version of pynac passes all of SageMath's doctests.
     * If one of your PRs requires a change in SageMath's doctests, please add the diff from **the changes to SageMath** as a code comment to your PR, or consider opening a PR to the upgrade branch at https://github.com/pynac/sage itself.
     * Before submitting a PR to pynac you should test your changes at least against the doctests in `src/sage/symbolic`, `src/sage/functions`, `src/sage/calculus`, and `src/doc/`.
     * The release maintainer will do a full test in the freezing phase.
  * In the freezing phase no PRs get accepted, and developers are required to fix remaining failing doctests.
  * After the freezing phase, a new version of pynac is released and the development phase for the next pynac version begins.
+ * freezing is announced in https://groups.google.com/forum/?hl=en#!forum/pynac-devel so please subscribe.
