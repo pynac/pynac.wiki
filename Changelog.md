@@ -1,3 +1,12 @@
+### pynac-0.6.4 (Mar 5, 2016)
+* fix positive+integer assumption conflicts
+* from GiNaC: [bugfix] fix elusive bug in quo, rem,...
+* from GiNaC: [bugfix] fix sqrfree(poly) for zero polynomials in disguise.
+* more trigonometric simplifications
+* always expand function arguments
+* performance: GiNaC functions for `coth/sech/csch/acoth/asech/acsch`
+* AUTHORS updated
+
 ### pynac-0.6.3 (Feb 29, 2016)
 * fix `Re/Im(tanh)`; see Sage ticket 20098
 * sin/cos/tan of numeric: reduce mod `2*pi`
