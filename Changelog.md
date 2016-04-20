@@ -1,3 +1,11 @@
+### pynac-0.6.5 (Apr 20, 2016)
+* fix for: assume(x>0) sets integer flag
+* fix Maxima crashes by implementing fast Hermite and Gegenbauer polynomials in Pynac
+* some fixes to handling of elements of rings with positive characteristics
+* Python 3 build fix
+* automatic trigonometric and log simplifications
+* direct call of Sage's hypergeometric::_evalf_ to compute pFq
+
 ### pynac-0.6.4 (Mar 5, 2016)
 * fix positive+integer assumption conflicts
 * from GiNaC: [bugfix] fix elusive bug in quo, rem,...
