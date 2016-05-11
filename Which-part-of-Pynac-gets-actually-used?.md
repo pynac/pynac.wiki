@@ -24,6 +24,6 @@ Additionally,
  * `idx`, `varidx`, `indexed`, `clifford`, `color`, `matrix`, `ncmul` and `tensor` are a cluster of classes that have no use in Sage (and are replaced there by Python code or other packages)
  * `clifford` is used once only in `ncmul.cpp`
  * `symmetry` is handled once only in `function.cpp` and used in `indexed`
- * `ncmul` and `matrix` are handled in `ex`, `add`, `mul`, `power`, `normal` too, potentially slowing down the code for no reason
+ * `ncmul` and `matrix` are handled in `ex`, `add`, `mul`, `power`, `normal` too, potentially slowing down the code for no reason. Part of the refs were removed in 89bf030aa29ce691a98d4999d98397dad5db7223 and e6bb009840992f73e567ed8e38d714425554fff3.
 
 So, effectively a bunch of unreferred to files could be deleted right away (deleted in pynac-0.4.1, see [this page to access them](https://github.com/pynac/pynac/wiki/%7C-links-to-deleted-files).
