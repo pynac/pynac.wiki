@@ -147,3 +147,41 @@ sage: _ = (e*(e+w)).expand()
 Another one from SymEngine which is 3.5x faster on this with Sage <7.1.
 
 About half is Pynac, another half libc. This appears to be able to profit from hardware integers (mpz allocation, #89) but everything else is distributed. 
+
+## GCD benchmarks
+We're using test cases from Liao/Fateman, Evaluation of the Heuristic Polynomial GCD. The cases are cited as being from Yun's Phd thesis.
+
+### gcd5-5
+This is "Case 5: Completely dense non-monic quadratic inputs with dense non-monic linear GCDs." with 5 variables.
+```
+sage: var('y0 y1 y2 y3 y4 y5')
+(y0, y1, y2, y3, y4, y5)
+sage: D=(x+1)*(y0+1)*(y1+1)*(y2+1)*(y3+1)*(y4+1)-3
+sage: F=D*((x-2)*(y0-2)*(y1-2)*(y2-2)*(y3-2)*(y4-2)+3)
+sage: G=D*((x+2)*(y0+2)*(y1+2)*(y2+2)*(y3+2)*(y4+2)-3)
+sage: %timeit _=gcd(F,G)
+100 loops, best of 3: 2.06 ms per loop
+sage: %timeit _=maxima.gcd(F,G)
+10 loops, best of 3: 58.7 ms per loop
+sage: F=F.expand()
+sage: G=G.expand()
+sage: %timeit _=gcd(F,G)
+10 loops, best of 3: 108 ms per loop
+sage: %timeit _=maxima.gcd(F,G)
+1 loop, best of 3: 649 ms per loop
+```
+These are results with the GiNaC GCD, and with the Maxima subprocess. The following is with the Giac GCD:
+```
+sage: var('y0 y1 y2 y3 y4 y5')
+(y0, y1, y2, y3, y4, y5)
+sage: D=(x+1)*(y0+1)*(y1+1)*(y2+1)*(y3+1)*(y4+1)-3
+sage: F=D*((x-2)*(y0-2)*(y1-2)*(y2-2)*(y3-2)*(y4-2)+3)
+sage: G=D*((x+2)*(y0+2)*(y1+2)*(y2+2)*(y3+2)*(y4+2)-3)
+sage: %timeit _=gcd(F,G)
+100 loops, best of 3: 9.5 ms per loop
+sage: F=F.expand()
+sage: G=G.expand()
+sage: %timeit _=gcd(F,G)
+10 loops, best of 3: 151 ms per loop
+```
+The Maxima times are with conversion from Sage symbolic expressions, and the Giac times include conversion from GiNaC symbolic expressions. The number of terms when expanded are 64/729/729 (D/F/G). However, since we convert to Giac `polynome` both Giac runs use the expanded expressions for the GCD, and the first Giac value is much nearer to the actual time Giac alone needs while the second mostly reflects conversion time of the expanded expression. So, of course GiNaC is faster when given the initial product because the GiNaC GCD takes advantage of it. And it is faster with the expanded form because of conversion.
