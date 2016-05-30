@@ -185,3 +185,42 @@ sage: %timeit _=gcd(F,G)
 10 loops, best of 3: 151 ms per loop
 ```
 The Maxima times are with conversion from Sage symbolic expressions, and the Giac times include conversion from GiNaC symbolic expressions. The number of terms when expanded are 64/729/729 (D/F/G). However, since we convert to Giac `polynome` both Giac runs use the expanded expressions for the GCD, and the first Giac value is much nearer to the actual time Giac alone needs while the second mostly reflects conversion time of the expanded expression. So, of course GiNaC is faster when given the initial product because the GiNaC GCD takes advantage of it. And it is faster with the expanded form because of conversion.
+
+### gcd4-5
+"Case 4: Quadratic non-monic GCD. F and G have other quadratic factors." with v=5.
+This is Giac and Maxima:
+```
+sage: D=y0^2*x^2+y1^2+y2^2+y3^2+y4^2+y5^2+1
+sage: F=D*(x^2-y0^2+y1^2+y2^2+y3^2+y4^2+y5^2-1)
+sage: G=D*(y0*x+y1^2+y2^2+y3^2+y4^2+y5^2+2)
+sage: %timeit _=gcd(F,G)
+100 loops, best of 3: 2.5 ms per loop
+sage: %timeit _=maxima.gcd(F,G)
+100 loops, best of 3: 7.58 ms per loop
+sage: %timeit _=maxima.gcd(F,G)
+100 loops, best of 3: 7.39 ms per loop
+sage: F=F.expand()
+sage: G=G.expand()
+sage: %timeit _=gcd(F,G)
+100 loops, best of 3: 5.78 ms per loop
+sage: %timeit _=gcd(F,G)
+100 loops, best of 3: 5.75 ms per loop
+sage: %timeit _=maxima.gcd(F,G)
+100 loops, best of 3: 15.9 ms per loop
+sage: %timeit _=maxima.gcd(F,G)
+100 loops, best of 3: 15 ms per loop
+```
+And this GiNaC:
+```
+sage: %timeit _=gcd(F,G)
+1000 loops, best of 3: 391 µs per loop
+sage: %timeit _=gcd(F,G)
+The slowest run took 4.36 times longer than the fastest. This could mean that an intermediate result is being cached.
+1000 loops, best of 3: 391 µs per loop
+sage: F=F.expand()
+sage: G=G.expand()
+sage: %timeit _=gcd(F,G)
+100 loops, best of 3: 4.12 ms per loop
+sage: %timeit _=gcd(F,G)
+100 loops, best of 3: 4.13 ms per loop
+```
