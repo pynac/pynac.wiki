@@ -1,3 +1,5 @@
+ * [GCD benchmarks](#GCD-benchmarks)
+
 The original Sage adaptation of the Symbench problems did not assess which parts of Sage were responsible for the time spent on the tasks. But such an assessment is necessary before we can create a Pynac-specific benchmark suite. Moreover it can identify hotspots where moving of more functionality to Pynac can be worthwhile regarding performance.
 
 http://wiki.sagemath.org/symbench
@@ -148,7 +150,7 @@ Another one from SymEngine which is 3.5x faster on this with Sage <7.1.
 
 About half is Pynac, another half libc. This appears to be able to profit from hardware integers (mpz allocation, #89) but everything else is distributed. 
 
-## [GCD benchmarks](#GCD-benchmarks)
+## GCD benchmarks
 We're using test cases from Liao/Fateman, Evaluation of the Heuristic Polynomial GCD. The cases are cited as being from Yun's Phd thesis.
 
 ### gcd5-5
