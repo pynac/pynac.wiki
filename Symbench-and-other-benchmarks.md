@@ -153,8 +153,44 @@ About half is Pynac, another half libc. This appears to be able to profit from h
 ## GCD benchmarks
 We're using test cases from Liao/Fateman, Evaluation of the Heuristic Polynomial GCD. The cases are cited as being from Yun's Phd thesis.
 
-### gcd5-5
-This is "Case 5: Completely dense non-monic quadratic inputs with dense non-monic linear GCDs." with 5 variables.
+### gcd3
+This is "Case 3: Sparse GCD and inputs where degrees are proportional to the number of variables." with up to 20 variables (v=19).
+```
+N=20
+y=[]
+for v in range(N+1):
+        y.append(SR.var('y'+str(v)))
+for v in range(3,N):
+        D=x**(v+1)*sum(y[i]**(i+1) for i in range(1,v+1)) + 1
+        F=D*(x**(v+1)+sum(y[i]**(i+1) for i in range(1,v+1))-2)
+        G=D*(x**(v+1)+sum(y[i]**(i+1) for i in range(1,v+1))+2)
+        F=F.expand()
+        G=G.expand()
+        print('v={}, nops={}'.format(v,F.nops()))
+        timeit('_=gcd(F,G)')```
+![plot](https://github.com/rwst/misc/blob/master/newplot%20(3).png)
+
+The Maxima times are with conversion from Sage symbolic expressions (but not back), and the Pynac+Giac times include conversion from GiNaC symbolic expressions (and back). The number of terms when expanded are 249 for v=19 (F/G). At v=19, the libgiac subsystem spewed debugging log to stderr, like this:
+```
+Exchange 37965793 20 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249
+Gcdheu begin 20 37966112 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249
+Gcdheu end copy37966201
+Gcdheu end ppz37966206 1 1
+// GCD eval dimension 20 37966222 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8]249
+Find_good_eval 37966325 [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+Fb= 37966391 %%%{1,[2]%%%}+%%%{-2,[0]%%%}
+Gb= 37966443 %%%{1,[2]%%%}+%%%{2,[0]%%%}
+Find_good_eval 37966454 [-51,2,-47,-10,-26,-82,-34,74,54,4,88,-85,93,-6,64,19,26,65,-62]
+Fb= 37968378 %%%{4976,[4]%%%}+%%%{10304,[2]%%%}+%%%{5195,[0]%%%}
+Gb= 37970288 %%%{4976,[4]%%%}+%%%{197,[2]%%%}+%%%{12696,[0]%%%}
+FOUND good eval37970306 [-51,2,-47,-10,-26,-82,-34,74,54,4,88,-85,93,-6,64,19,26,65,-62]
+// evaled GCD deg 2
+Find_good_eval 37970345 [39,-90,22,-93,-67,-74,11,-50,-74,-27,-35,57,-36,66,-83,30,-94,62,-67]
+...
+```
+
+### gcd5
+This is "Case 5: Completely dense non-monic quadratic inputs with dense non-monic linear GCDs." with up to 8 variables (v=7).
 ```
 N=8
 y=[]
@@ -171,5 +207,4 @@ for v in range(2,N):
 ```
 ![plot](https://github.com/rwst/misc/blob/master/newplot%20(2).png)
 
-The Maxima times are with conversion from Sage symbolic expressions, and the Pynac+Giac times include conversion from GiNaC symbolic expressions. The number of terms when expanded are 6165 for v=7 (F/G). 
-
+The Maxima times are with conversion from Sage symbolic expressions (but not back), and the Pynac+Giac times include conversion from GiNaC symbolic expressions (and back). The number of terms when expanded are 6165 for v=7 (F/G). 
