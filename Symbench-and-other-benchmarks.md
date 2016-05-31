@@ -151,7 +151,7 @@ Another one from SymEngine which is 3.5x faster on this with Sage <7.1.
 About half is Pynac, another half libc. This appears to be able to profit from hardware integers (mpz allocation, #89) but everything else is distributed. 
 
 ## GCD benchmarks
-We're using test cases from Liao/Fateman, Evaluation of the Heuristic Polynomial GCD. The cases are cited as being from Yun's Phd thesis.
+We're using test cases from Liao/Fateman, Evaluation of the Heuristic Polynomial GCD. The cases are cited as being from Yun's Phd thesis. From here on we used an i7-6700 system.
 
 ### gcd3
 This is "Case 3: Sparse GCD and inputs where degrees are proportional to the number of variables." with up to 20 variables (v=19).
@@ -167,7 +167,8 @@ for v in range(3,N):
         F=F.expand()
         G=G.expand()
         print('v={}, nops={}'.format(v,F.nops()))
-        timeit('_=gcd(F,G)')```
+        timeit('_=gcd(F,G)')
+```
 ![plot](https://github.com/rwst/misc/blob/master/newplot%20(3).png)
 
 The Maxima times are with conversion from Sage symbolic expressions (but not back), and the Pynac+Giac times include conversion from GiNaC symbolic expressions (and back). The number of terms when expanded are 249 for v=19 (F/G). At v=19, the libgiac subsystem spewed debugging log to stderr, like this:
@@ -207,4 +208,6 @@ for v in range(2,N):
 ```
 ![plot](https://github.com/rwst/misc/blob/master/newplot%20(2).png)
 
-The Maxima times are with conversion from Sage symbolic expressions (but not back), and the Pynac+Giac times include conversion from GiNaC symbolic expressions (and back). The number of terms when expanded are 6165 for v=7 (F/G). 
+The Maxima times are with conversion from Sage symbolic expressions (but not back), and the Pynac+Giac times include conversion from GiNaC symbolic expressions (and back). The number of terms when expanded are 6165 for v=7 (F/G).
+
+Both gcd3 and gcd5 show bumps at around v=7 which probably reflects the switch from small optimized monomials to standard ones.
