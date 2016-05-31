@@ -1,3 +1,5 @@
+(this not up-to-date as we have MPZ and MPQ types now)
+
 The polymorphic behaviour of `numeric` (in e.g. versions up to 0.3.7) is quite limited. Although the enum constants `MPZ`, `MPQ` etc. are defined, and most methods have a case switch containing `DOUBLE`, `LONG`, and `PYOBJECT`, in reality what's used is `PYOBJECT`. The `numeric` constructors are setting `value` to the argument and call the respective `Number_T` constructor. These in turn construct from:
 
 * `void`: set `t=PYOBJECT`, `v=PyInt_FromLong(0)`
