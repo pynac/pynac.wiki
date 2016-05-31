@@ -151,7 +151,7 @@ Another one from SymEngine which is 3.5x faster on this with Sage <7.1.
 About half is Pynac, another half libc. This appears to be able to profit from hardware integers (mpz allocation, #89) but everything else is distributed. 
 
 ## GCD benchmarks
-We're using test cases from Liao/Fateman, Evaluation of the Heuristic Polynomial GCD. The cases are cited as being from Yun's Phd thesis. From here on we used an i7-6700 system.
+We're using test cases from Liao/Fateman, Evaluation of the Heuristic Polynomial GCD. The cases are cited as being from Yun's Phd thesis. From here on we used an i7-6700 system. See https://github.com/pynac/pynac/pull/174 for the code integrating Giac into Pynac (gcd only atm).
 
 ### gcd3
 This is "Case 3: Sparse GCD and inputs where degrees are proportional to the number of variables." with up to 20 variables (v=19).
