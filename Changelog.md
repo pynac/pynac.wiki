@@ -1,3 +1,11 @@
+### pynac-0.6.6 (2016-Jun-01)
+* fix Hermite/Gegenbauer evalf
+* fix Py3 compile
+* fix clang compile errors
+* install pynac-config.h instead of config.h to prevent duplicate defines
+* fix internal binomial of noninteger
+* optionally use giac for GCD
+
 ### pynac-0.6.5 (Apr 20, 2016)
 * fix for: `assume(x>0)` sets integer flag
 * fix Maxima crashes by implementing fast Hermite and Gegenbauer polynomials in Pynac
