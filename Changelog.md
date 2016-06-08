@@ -1,3 +1,8 @@
+### pynac-0.6.7 (2016-Jun-08)
+* fix trig function arg reflection (Sage #20752)
+* fix compile without giac
+* fix giac detection
+
 ### pynac-0.6.6 (2016-Jun-01)
 * fix Hermite/Gegenbauer evalf
 * fix Py3 compile
