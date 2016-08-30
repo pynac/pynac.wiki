@@ -1,3 +1,13 @@
+### pynac-0.6.9 (2016-Aug-30)
+* fix bug affecting Cygwin compile (Sage #21265)
+* combine some numerics in nested powers; (Sage #21360)
+* fix and clean up `ex::coefficients()` (Sage #20455)
+* `expand()` denominators too (Sage #21302)
+* make `ex::combine_fractions()` recursive (Sage #20858)
+* more `normal()` options (Sage #21335)
+* Appell F1 function skeleton
+* updates from GiNaC
+
 ### pynac-0.6.8 (2016-Jul-17)
 * fix polylog evalf (Sage #18368)
 * better beta_evalf() (Sage #15196)
