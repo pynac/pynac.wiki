@@ -1,3 +1,13 @@
+### pynac-0.6.91 (2016-Oct-02)
+* compiles with clang
+* fix `cot(float)` bug; (Sage #21365)
+* NaN constant; return NaN with atan2(0,0) (Sage #21614)
+* numeric log fixes
+* prevent some overflow exceptions in `cot/csc`
+* two-argument log (log to base)
+* Support `gegenbauer(n,a,x)` with non-numeric `a`
+* update AUTHORS
+
 ### pynac-0.6.9 (2016-Aug-30)
 * fix bug affecting Cygwin compile (Sage #21265)
 * combine some numerics in nested powers; (Sage #21360)
