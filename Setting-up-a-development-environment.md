@@ -23,7 +23,7 @@ After having changed Pynac to your liking you want to test it inside the newest 
 2. copy the resulting `bz2` tarball to `$SAGE_ROOT/upstream`
 3. `cd` to `$SAGE_ROOT` and:
 ```
-user@host: ./sage --package fix-checksum instead
+user@host: ./sage --package fix-checksum
 user@host: ./sage -p pynac
 user@host: make
 user@host: ./sage -tp -a
