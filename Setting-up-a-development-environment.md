@@ -5,10 +5,11 @@ GiNaC has great documentation. It's a good idea to read the [tutorial](http://ww
 One way to set up a development pipeline is to follow these steps:
 
 0. have Sage built from git source
-1. `cd` into `SAGE_ROOT`
-2. clone the pynac repository: `git clone git@github.com:pynac/pynac.git` or extract the source from the `upstream` subdirectory with `tar xvfj upstream/pynac-...tar.bz2`
-3. `cd` into the created directory
-4. if you cloned the repo this is the time to create files needed for build (they are included in the tarball). This needs `autoconf`, `automake`, `m4`, `libtoolize`, and `autoreconf` installed on your machine. Do:
+1. fetch the current branch from https://github.com/pynac/sage and build it
+2. `cd` into `SAGE_ROOT`
+3. clone the pynac repository: `git clone git@github.com:pynac/pynac.git` or extract the source from the `upstream` subdirectory with `tar xvfj upstream/pynac-...tar.bz2`
+4. `cd` into the created directory
+5. if you cloned the repo this is the time to create files needed for build (they are included in the tarball). This needs `autoconf`, `automake`, `m4`, `libtoolize`, and `autoreconf` installed on your machine. Do:
 ```
 user@host: aclocal
 user@host: autoconf
