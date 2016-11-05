@@ -1,3 +1,10 @@
+### pynac-0.7.0 (2016-Nov-05)
+* Pynac now depends on Flint
+* fast univariate series expansion using Flint (Sage #14878)
+* fix gamma(QQbar(1/2)) problem
+* gegenbauer(n,a,x) fixes and enhancements (Sage #21639)
+* fix hermite derivative wrt index (Sage #21618)
+
 ### pynac-0.6.91 (2016-Oct-02)
 * compiles with clang
 * fix `cot(float)` bug; (Sage #21365)
