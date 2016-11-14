@@ -10,6 +10,6 @@
 * Clement Pernet – helped with initial removal of CLN dependency.
 * Julien Puydt – build system improvements.
 * William Stein – main developer
-* Ralf Stephan – transfer from bitbucket to github; main developer after 0.3.2
+* Ralf Stephan – transfer from bitbucket to github; main developer after 0.3.2; fast univariate series
 
 Pynac would not have been possible if it wasn’t for the great work of the [GiNaC developers](http://www.ginac.de/People.html).
