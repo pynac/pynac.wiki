@@ -171,24 +171,7 @@ for v in range(3,N):
 ```
 ![plot](https://github.com/rwst/misc/blob/master/newplot%20(3).png)
 
-The Maxima times are with conversion from Sage symbolic expressions (but not back), and the Pynac+Giac times include conversion from GiNaC symbolic expressions (and back). The number of terms when expanded are 249 for v=19 (F/G). At v=19, the libgiac subsystem spewed debugging log to stderr, like this:
-```
-Exchange 37965793 20 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249
-Gcdheu begin 20 37966112 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249
-Gcdheu end copy37966201
-Gcdheu end ppz37966206 1 1
-// GCD eval dimension 20 37966222 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8] 249 Vector [40,30,18,6,38,36,32,12,24,34,22,10,28,20,4,14,40,26,16,8]249
-Find_good_eval 37966325 [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
-Fb= 37966391 %%%{1,[2]%%%}+%%%{-2,[0]%%%}
-Gb= 37966443 %%%{1,[2]%%%}+%%%{2,[0]%%%}
-Find_good_eval 37966454 [-51,2,-47,-10,-26,-82,-34,74,54,4,88,-85,93,-6,64,19,26,65,-62]
-Fb= 37968378 %%%{4976,[4]%%%}+%%%{10304,[2]%%%}+%%%{5195,[0]%%%}
-Gb= 37970288 %%%{4976,[4]%%%}+%%%{197,[2]%%%}+%%%{12696,[0]%%%}
-FOUND good eval37970306 [-51,2,-47,-10,-26,-82,-34,74,54,4,88,-85,93,-6,64,19,26,65,-62]
-// evaled GCD deg 2
-Find_good_eval 37970345 [39,-90,22,-93,-67,-74,11,-50,-74,-27,-35,57,-36,66,-83,30,-94,62,-67]
-...
-```
+The Maxima times are with conversion from Sage symbolic expressions (but not back), and the Pynac+Giac times include conversion from GiNaC symbolic expressions (and back). The number of terms when expanded are 249 for v=19 (F/G).
 
 ### gcd5
 This is "Case 5: Completely dense non-monic quadratic inputs with dense non-monic linear GCDs." with up to 8 variables (v=7).
