@@ -193,4 +193,4 @@ for v in range(2,N):
 
 The Maxima times are with conversion from Sage symbolic expressions (but not back), and the Pynac+Giac times include conversion from GiNaC symbolic expressions (and back). The number of terms when expanded are 6165 for v=7 (F/G).
 
-Both gcd3 and gcd5 show bumps at around v=7 which probably reflects the switch from small optimized monomials to standard ones.
+With giac, both gcd3 and gcd5 show bumps at around v=7 which probably reflects the switch from small optimized monomials to standard ones.
