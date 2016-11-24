@@ -1,3 +1,11 @@
+### pynac-0.7.1 (2016-Nov-24)
+* add libfactory interface; unconditionally replace GiNaC GCD with Singular (Giac still optional); this fixes Sage #10284; it means that Singular is now another Pynac dependency
+* fix zeta expansion around 1 (behackl)
+* fix Giac GCD doctest fail
+* fix NaN unpickling (uncovered in Sage #20939)
+* fix Flint underlinking (fbissey)
+* add internal rising/falling factorial
+
 ### pynac-0.7.0 (2016-Nov-05)
 * Pynac now depends on Flint
 * fast univariate series expansion using Flint (Sage #14878)
