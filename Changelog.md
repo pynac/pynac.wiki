@@ -1,3 +1,10 @@
+### pynac-0.7.2 (2016-Dec-06)
+* fix dilog problems (Sage #19906)
+* fix Singular GCD interface
+* fix is_real(positive^positive) (Sage #21940)
+* better error message with evalf of some orthogonal polys
+* improve pkg-config usage
+ 
 ### pynac-0.7.1 (2016-Nov-24)
 * add libfactory interface; unconditionally replace GiNaC GCD with Singular (Giac still optional); this fixes Sage #10284; it means that Singular is now another Pynac dependency
 * fix zeta expansion around 1 (behackl)
