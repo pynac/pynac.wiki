@@ -1,3 +1,11 @@
+### pynac-0.7.3 (2017-Jan-04)
+* Gosper algorithm (see Sage #22090 for details)
+* fixes to Singular interface
+* internal expression factorization
+* internal integer factorization (into longs) via Flint and divisors
+* internal integer factorial and binomial via GMP
+* make all info requests on NaN return false,
+
 ### pynac-0.7.2 (2016-Dec-06)
 * fix dilog problems (Sage #19906)
 * fix Singular GCD interface
