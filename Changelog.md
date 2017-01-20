@@ -1,3 +1,13 @@
+### pynac-0.7.4 (2017-Jan-20)
+* improve domain logic (Sage #18883, #22026)
+* improve derivatives of `conjugate`, `real`, `imag`, `abs` (Sage #22209)
+* precision was lost with some useries
+* replace crationality with exactness when deciding when to evalf (fixes Sage #22142)
+* fix giac support (Sage #21885)
+* expose to_gamma() and gamma_normalize() to Sage (Sage #22174)
+* improve gamma normalization in Gosper summation
+* performance improvements
+
 ### pynac-0.7.3 (2017-Jan-04)
 * Gosper algorithm (see Sage #22090 for details)
 * fixes to Singular interface
