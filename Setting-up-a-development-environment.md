@@ -16,7 +16,7 @@ user@host: autoconf
 user@host: autoreconf --install
 user@host: automake
 ```
-Now type `./configure` and the development environment is set up.
+Now type `./configure --includedir=SAGE_ROOT/local/include --libdir=SAGE_ROOT/local/lib` and the development environment is set up (to compile Pynac outside Sage you need to give configure a hint where the headers of dependent packages are if you only have installed those packages via Sage, as opposed to a system installation of e.g. flint).
 
 After having changed Pynac to your liking you want to test it inside the newest Sage.
 
