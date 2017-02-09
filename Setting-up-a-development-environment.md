@@ -21,9 +21,9 @@ Now type `./configure --includedir=SAGE_ROOT/local/include --libdir=SAGE_ROOT/lo
 
 After having changed Pynac to your liking you want to test it inside the newest Sage.
 
-1. inside `$SAGE_ROOT/pynac` say `make dist`
-2. copy the resulting `bz2` tarball to `$SAGE_ROOT/upstream`
-3. `cd` to `$SAGE_ROOT` and:
+1. inside `SAGE_ROOT/pynac` say `make dist`
+2. copy the resulting `bz2` tarball to `SAGE_ROOT/upstream`
+3. `cd` to `SAGE_ROOT` and:
 ```
 user@host: ./sage --package fix-checksum
 user@host: ./sage -p pynac
