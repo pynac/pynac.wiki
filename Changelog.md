@@ -1,3 +1,7 @@
+### pynac-0.7.5 (2017-Feb-12)
+* Gosper algorithm improvements
+* pynac.pc was missing giac
+
 ### pynac-0.7.4 (2017-Jan-20)
 * improve domain logic (Sage #18883, #22026)
 * improve derivatives of `conjugate`, `real`, `imag`, `abs` (Sage #22209)
