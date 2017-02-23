@@ -84,4 +84,8 @@ Then there are basically two possibilities, GiNaC function or Python function. T
 ```
 bool found = (f.get_serial() == sin_SERIAL::serial);
 ```
-Recognition of Python functions can only go by name and number of arguments so theoretically can be subverted by creating an anonymous function of the same name. To prevent this the type `BuiltinFunction` could be recognized but the info should be cached because calling Python is costly.
+Recognition of Python functions can only go by name and number of arguments so theoretically can be subverted by creating an anonymous function of the same name. However, the `find_function` member goes sequentially through the registered functions vector and so finds the serial number of any builtin function fitting the given signature first. The serial can then be cached (example: `bessel_J`):
+```
+static unsigned int besselJ_serial = function::find_function('bessel_J', 2);
+bool found = (f.get_serial() == besselJ_serial);
+```
