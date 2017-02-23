@@ -1,4 +1,4 @@
-GiNaCs `functions.cpp` was heavily modified with Pynac. The prototypes with up to 14 arguments were reduced to three,. and Python function flags were added. Python functions look like this:
+GiNaCs `functions.cpp` was heavily modified with Pynac. The prototypes with up to 14 arguments were reduced to three (but you can always add special cases), and Python function flags were added. Python functions look like this:
 ```
 $2 = (const GiNaC::function_options &) @0x1a137e0: {
   name = "bessel_J", 
@@ -73,3 +73,15 @@ sage.symbolic.functions...sin.evalf()
 0.479425538604203                      # Output of result
 ```
 Since 85% of `sin_evalf()` time is spent in `mpfr_sin()` there is no point in removing the additional Python layer in `py_sin()`. Note also that the construction of the expression `sin(1/2)` as an `ex` can take considerably more time than computing the result.
+
+How to recognize a specific function in an expression?
+------------------------------------------------------
+After having determined that an expression (part) is exactly a function cast it to the function type with
+```
+const function& f = ex_to<function>(expression);
+```
+Then there are basically two possibilities, GiNaC function or Python function. The code for `GinacFunctions` is (example `sin`)
+```
+bool found = (f.get_serial() == sin_SERIAL::serial);
+```
+Recognition of Python functions can only go by name and number of arguments so theoretically can be subverted by creating an anonymous function of the same name. To prevent this the type `BuiltinFunction` could be recognized but the info should be cached because calling Python is costly.
