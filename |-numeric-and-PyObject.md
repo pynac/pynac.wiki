@@ -25,6 +25,8 @@ No smart pointers are used to hold PyObjects. With `PY_INCREF` and `PY_DECREF` P
 An interesting case are the non-temporary numerics in `numeric.cpp`.
 
 ### `I`
+(may be outdated since Sage took over creation of `I`)
+
 The `I` numeric is accessible Pynac-widely.
 ```
 void ginac_pyinit_I(PyObject* z) {
@@ -89,3 +91,7 @@ cdef Expression new_Expression_from_pyobject(parent, x):
 ```
 
 The destruction of the `numeric` part of `GiNaC::I` on Pynac shutdown finally signals to the Python GC to mop up the `PyObject`. 
+
+### "forced" creation of PYOBJECT numerics
+
+In `numeric::numeric(PyObject* o, bool force_py)` the `force_py` parameter enables creation of `PYOBJECT` numerics of type `Integer` and `Rational`. Usually the function gets called by `ex::construct_from_pyobject(PyObject*)` but `force_py` is only set when called from `numeric::power` for powers of rationals and from `numeric::coerce`, both for temporary operation arguments.
