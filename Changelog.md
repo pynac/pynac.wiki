@@ -1,3 +1,12 @@
+### pynac-0.7.6 (2017-Apr-20)
+* fix test failure with debug version of Singular
+* `heaviside` and `unit_step` equivalent to Sage's versions (Sage #10070)
+* always return unsigned infinity with `zeta(1.0)` (Sage #19439)
+* return symbolic `NaN` in `asin`/`acos` (Sage #22823)
+* unconditionally use Singular for resultants (Sage #22364)
+* add `ex::free_symbols()` and interface it (Sage #20179)
+* Appell F1 improvements
+
 ### pynac-0.7.5 (2017-Feb-12)
 * Gosper algorithm improvements
 * pynac.pc was missing giac
