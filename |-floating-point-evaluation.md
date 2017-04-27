@@ -1,0 +1,5 @@
+Giving the Sage command `ex.n(prec)` will convert the expression to a real/complex field parent with the given precision. Using `ex._convert(..)` can actually convert to any parent. In both cases the `evalf()` members of the expression's parts are called recursively, and most affected are `numeric`s and `function`s. The whole process is also slow because many Python functions are called (as of 2017).
+
+While for every `numeric` an attempt to conversion is made within Pynac by calling `numeric::evalf`, with functions most cases are handled by the `py_funcs` in `src/sage/libs/pynac/pynac.pyx` called from Pynac's `numeric` functions called by `xyz_evalf` called by `function::evalf`.
+
+Note this process is also run with e.g. `sin(0.2, hold=True).n()` but not with `sin(0.2)` which is handled completely separately by `src/sage/symbolic/function.pyx`.
