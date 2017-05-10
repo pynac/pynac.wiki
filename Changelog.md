@@ -1,3 +1,10 @@
+### pynac-0.7.7 (2017-May-10)
+* fix regression in Singular interface (known bug in Sage #22838)
+* fix series problems (Sage #22959)
+* fix dilog/polylog numerics (Sage #18386, #19906)
+* avoid Python errors when comparing complex in richcmp
+* general handling of evalf of one-arg functions (obsoletes py_sin etc)
+
 ### pynac-0.7.6 (2017-Apr-20)
 * fix test failure with debug version of Singular
 * `heaviside` and `unit_step` equivalent to Sage's versions (Sage #10070)
