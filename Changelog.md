@@ -1,3 +1,14 @@
+### pynac-0.7.8 (2017-Jun-03)
+* fix series bug (Sage #22733)
+* fix polylog return type for some arguments (Sage #18386)
+* fix Python3 compile (thanks François)
+* fix symbol.set_domain(); fix power.is_real() (Sage #23093)
+* add limit function to functions with bound symbols (part of Sage #20179)
+* numeric power speedup and cleanup
+* optimizations in usage of Sage Python functions
+* optimizations in Python C API usage
+* source cleanup using clang checks; removes some compile warnings
+
 ### pynac-0.7.7 (2017-May-10)
 * fix regression in Singular interface (known bug in Sage #22838)
 * fix series problems (Sage #22959)
