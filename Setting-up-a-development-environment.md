@@ -6,7 +6,7 @@ One way to set up a development pipeline is to follow these steps:
 
 0. have Sage built from git source.
 **In the following `SAGE_ROOT` means the full path to the directory where you installed Sage.**
-1. fetch the current branch from https://github.com/pynac/sage and build it
+1. if the current branch from https://github.com/pynac/sage is newer than Sage develop then fetch and build it
 2. `cd` into `SAGE_ROOT`
 3. clone the pynac repository: `git clone git@github.com:pynac/pynac.git` or extract the source from the `upstream` subdirectory with `tar xvfj upstream/pynac-...tar.bz2`
 4. `cd` into the created directory
