@@ -1,3 +1,15 @@
+### pynac-0.7.9 (2017-Jun-24)
+* remove static PyObjects; (Sage #23134)
+* (real^m)^(1/n) --> abs(real)^(m/n), m even, m/n integer; see Sage #14305
+* fix `add::conjugate()`; see Sage #23135
+* fix `is_real(zeta(real))`
+* negative symbolic domain from assume(sym<0); see Sage #21973
+* add missing calls to `set_domain` in symbol constructors; see Sage #23138
+* implement `add.info(negative)`
+* exact comparison of `overall_coefficient`s
+* fast internal in-place arithmetic operators
+* obsolete some internal usages of Python
+
 ### pynac-0.7.8 (2017-Jun-03)
 * fix series bug (Sage #22733)
 * fix polylog return type for some arguments (Sage #18386)
