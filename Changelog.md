@@ -1,3 +1,9 @@
+### pynac-0.7.10 (2017-Aug-09)
+* fix segmentation fault with coefficients(); see Sage #23545
+* fix compile error --with-giac=yes
+* fix tgamma/lgamma return types
+* internal LONG numeric; general speedup
+
 ### pynac-0.7.9 (2017-Jun-24)
 * remove static PyObjects; (Sage #23134)
 * (real^m)^(1/n) --> abs(real)^(m/n), m even, m/n integer; see Sage #14305
