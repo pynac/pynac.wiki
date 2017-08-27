@@ -1,5 +1,7 @@
 In pynac-0.4.1 and -0.7.5 several unused files were removed. Their last versions can still be accessed in the repo:
 
+* [clifford.cpp](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/clifford.cpp)
+* [clifford.h](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/clifford.h)
 * [color.cpp](https://github.com/pynac/pynac/blob/pynac-0.4.0/ginac/color.cpp)
 * [color.h](https://github.com/pynac/pynac/blob/pynac-0.4.0/ginac/color.h)
 * [excompiler.h](https://github.com/pynac/pynac/blob/pynac-0.4.0/ginac/excompiler.h)
