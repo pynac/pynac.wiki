@@ -14,3 +14,5 @@ In pynac-0.4.1, -0.7.5, and -0.7.11 several unused files were removed. Their las
 * [integral.cpp](https://github.com/pynac/pynac/blob/pynac-0.7.4/ginac/integral.cpp)
 * [integral.h](https://github.com/pynac/pynac/blob/pynac-0.7.4/ginac/integral.h)
 * [structure.h](https://github.com/pynac/pynac/blob/pynac-0.4.0/ginac/structure.h)
+* [tensor.cpp](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/tensor.cpp)
+* [tensor.h](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/tensor.h)
