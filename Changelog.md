@@ -1,3 +1,16 @@
+### pynac-0.7.11 (2017-Sep-10)
+* fix coeff() problem with fraction as argument (Sage #19996)
+* fix: useries wasn't adapted to long numeric changes
+* include last-minute fix from Sage #23325
+* hold context; see Sage #10035
+* immediate simplification of trig function with argument of form I*x
+* immediate simplification of hyperbolic function with argument of form I*x
+* `(x*y^(m/n)*z)^(r/s) ---> y^t*(x*z)^(r/s)`, if `t` integer
+* cases function; see Sage #20191
+* use Singular for expansion of mul above certain threshold
+* improvements with using libtool in configure
+* remove unused code
+
 ### pynac-0.7.10 (2017-Aug-09)
 * fix segmentation fault with coefficients(); see Sage #23545
 * fix compile error --with-giac=yes
