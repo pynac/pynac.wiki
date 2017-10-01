@@ -1,3 +1,12 @@
+### pynac-0.7.12 (2017-Oct-01)
+* symbol replacements should inherit flags; care for exp() (Sage #23861)
+* check series and polynomials for exponent overflow (Sage #12589)
+* fixes and improvements to Singular conversion
+* make factor() as capable as Maxima's (Sage #23835)
+* immediate exp(x)^y simplifications
+* immediate log of small powers simplifications (Sage #23224)
+* make degree functions return numeric
+
 ### pynac-0.7.11 (2017-Sep-10)
 * fix coeff() problem with fraction as argument (Sage #19996)
 * fix: useries wasn't adapted to long numeric changes
