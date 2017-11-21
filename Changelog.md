@@ -1,3 +1,11 @@
+### pynac-0.7.13 (2017-Nov-21)
+* fix ex.coefficients() bugs (Sage #23545, #24147)
+* fix interface to Singular GCD (Sage #23845)
+* fix compiler warnings
+* asin/atan enhancements (Sage #24211)
+* set_of_all() function (Sage #24176)
+* upgrade ax_cxx_compile_stdcxx_11.m4
+
 ### pynac-0.7.12 (2017-Oct-01)
 * symbol replacements should inherit flags; care for exp() (Sage #23861)
 * check series and polynomials for exponent overflow (Sage #12589)
