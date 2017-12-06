@@ -1,4 +1,13 @@
 ### pynac-0.7.13 (2017-Nov-21)
+* fix subs regression (Sage #24262)
+* improve inexact numerics (Sage #24299, #24317)
+* (x^-a)^-b --> (x^a)^b, with a,b numeric > 0
+* fix mul of infinities (Sage #24327)
+* implement has_function() (Sage #24283)
+* use arb for inverse trig/hyperbolic funs
+* internally rename tgamma to gamma (affects print order)
+
+### pynac-0.7.13 (2017-Nov-21)
 * fix ex.coefficients() bugs (Sage #23545, #24147)
 * fix interface to Singular GCD (Sage #23845)
 * fix compiler warnings
