@@ -1,4 +1,4 @@
-### pynac-0.7.13 (2017-Nov-21)
+### pynac-0.7.14 (2017-Dec-06)
 * fix subs regression (Sage #24262)
 * improve inexact numerics (Sage #24299, #24317)
 * (x^-a)^-b --> (x^a)^b, with a,b numeric > 0
