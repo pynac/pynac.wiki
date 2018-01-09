@@ -3,7 +3,8 @@
 * fix `infinity.info()`, `function.info()`, `power.info(negative)`
 * fix `symbol.real/imag_part()`
 * fix bug showing with nonnumeric rationals
-* fix import from `sage.rings`
+* fix Pyth
+on import from `sage.rings`
 * rational symbol domain (Sage #24368)
 * implement `constant.is_nonzero()` (Sage #18630)
 * fully implement `info(even)` (Sage #24351)
