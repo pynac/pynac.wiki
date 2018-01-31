@@ -1,4 +1,5 @@
-In pynac-0.4.1, -0.7.5, and -0.7.11 several unused files were removed. Their last versions can still be accessed in the repo:
+In pynac-0.4.1, -0.7.5, -0.7.11, and -0.7.16 several unused files were removed.
+Their last versions can still be accessed in the repo:
 
 * [clifford.cpp](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/clifford.cpp)
 * [clifford.h](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/clifford.h)
@@ -18,5 +19,7 @@ In pynac-0.4.1, -0.7.5, and -0.7.11 several unused files were removed. Their las
 * [ncmul.cpp](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/ncmul.cpp)
 * [ncmul.h](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/ncmul.h)
 * [structure.h](https://github.com/pynac/pynac/blob/pynac-0.4.0/ginac/structure.h)
+* [symmetry.cpp](https://github.com/pynac/pynac/blob/pynac-0.7.15/ginac/symmetry.cpp)
+* [symmetry.h](https://github.com/pynac/pynac/blob/pynac-0.7.15/ginac/symmetry.h)
 * [tensor.cpp](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/tensor.cpp)
 * [tensor.h](https://github.com/pynac/pynac/blob/pynac-0.7.10/ginac/tensor.h)
