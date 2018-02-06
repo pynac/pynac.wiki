@@ -1,3 +1,17 @@
+### pynac-0.7.16 (2018-Feb-06)
+* Python interface / Py3 fixes and improvements (thx Erik Bray, Sage #24561)
+* `atan2` fixes (Sage #24604)
+* `beta` fixes
+* fix `atanh/acoth(real)` and `polylog` (Sage #24299)
+* immediate atanh/acoth --> log simplifications (Sage #24658)
+* `legendre_P` (Sage #24553)
+* `chebyshev_T/U` (Sage #16812)
+* speedup in special polynomial creation
+* remove clang-check error 
+* remove many clang-tidy warnings
+* remove unused code 
+* added CONTRIBUTING.md
+
 ### pynac-0.7.15 (2018-Jan-09)
 * fix mpz conversion (Sage #24418)
 * fix `infinity.info()`, `function.info()`, `power.info(negative)`
