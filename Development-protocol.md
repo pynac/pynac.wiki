@@ -4,6 +4,7 @@ In particular:
  * Code blocks:
     * The braces opening a **function block** should be on a new line.
     * The braces opening a **condition block** should be on the end of the line with the condition. The closing braces should be indented such that they are on the same column as the start of the condition statement.
+    * Use Early Exits, no else after return, see http://llvm.org/docs/CodingStandards.html#use-early-exits-and-continue-to-simplify-code (this avoids a lot of indenting)
 
 ### Pull requests and the release cycle
  * Pull requests must compile without warning to be accepted.
