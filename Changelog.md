@@ -1,3 +1,12 @@
+### pynac-0.7.17 (2018-Feb-26)
+* fix memleak in in-place PyObject numerics; see Sage 24745
+* Python interface / Py3 fixes and improvements (thx Erik Bray, Sage #24561, #24752)
+* fix internal `asin`/`acos` of complex balls
+* draw factors out of add^rational; see Sage 24768
+* `exp(f(x))`, `exp(c*f(x))`, f inv. hyperbolic simplifications
+* always extend trig/hyperbolic functions to complex domain (Sage #24428)
+* extensive code readability improvements
+
 ### pynac-0.7.16 (2018-Feb-06)
 * Python interface / Py3 fixes and improvements (thx Erik Bray, Sage #24561)
 * `atan2` fixes (Sage #24604)
