@@ -205,4 +205,4 @@ sage: var("b c")
 sage: ex=((b+c)^100).expand()
 sage: for i in range(10000): _=ex.degree(c)
 ```
-Degree of bivariate polynomials is 4-5x slower in pynac-0.7.18 than using Sage poly rings.
+Degree of bivariate polynomials is 4-5x slower in pynac-0.7.18 than using Sage poly rings. This lead to the discovery that not all small integers are converted to LONG numerics.
