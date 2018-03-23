@@ -1,3 +1,10 @@
+### pynac-0.7.18 (2018-Mar-27)
+* correct `sinh/cosh/tanh` return type (Sage #24299)
+* `atan2` fixes
+* potential memleaks fixed
+* fixes in Giac interface
+* `subs` can now substitute numeric terms (Sage #23964)
+
 ### pynac-0.7.17 (2018-Feb-26)
 * fix memleak in in-place PyObject numerics; see Sage 24745
 * Python interface / Py3 fixes and improvements (thx Erik Bray, Sage #24561, #24752)
