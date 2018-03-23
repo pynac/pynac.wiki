@@ -193,4 +193,15 @@ for v in range(2,N):
 
 The Maxima times are with conversion from Sage symbolic expressions (but not back), and the Pynac+Giac times include conversion from GiNaC symbolic expressions (and back). The number of terms when expanded are 6165 for v=7 (F/G).
 
-With giac, both gcd3 and gcd5 show bumps at around v=7 which probably reflects the switch from small optimized monomials to standard ones.
+With giac, both gcd3 and gcd5 show bumps at around v=7 which probably reflects the switch from small optimized monomials to standard ones. This was confirmed by Bernard Parisse.
+
+## Degree of polynomials
+
+For callgrind:
+```
+sage: var("b c")
+(b, c)
+sage: ex=((b+c)^100).expand()
+sage: for i in range(10000): _=ex.degree(c)
+```
+Degree of bivariate polynomials is 4-5x slower in pynac-0.7.18 than using Sage poly rings.
