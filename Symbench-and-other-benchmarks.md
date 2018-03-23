@@ -1,4 +1,5 @@
  * Jump to [GCD benchmarks](#gcd-benchmarks)
+ * Jump to [Degree of polynomials](#degree-of-polynomials)
 
 The original Sage adaptation of the Symbench problems did not assess which parts of Sage were responsible for the time spent on the tasks. But such an assessment is necessary before we can create a Pynac-specific benchmark suite. Moreover it can identify hotspots where moving of more functionality to Pynac can be worthwhile regarding performance.
 
