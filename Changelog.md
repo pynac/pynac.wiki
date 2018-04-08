@@ -1,3 +1,9 @@
+### pynac-0.7.19 (2018-Apr-08)
+* fix `exp(c*f(x))` simplification
+* fix `cases(...).subs(...)`
+* `function::info` for `min/max_symbolic`; see Sage #21945
+* performance and readability improvements
+
 ### pynac-0.7.18 (2018-Mar-27)
 * correct `sinh/cosh/tanh` return type (Sage #24299)
 * `atan2` fixes
