@@ -19,11 +19,11 @@ The intended application is rule-based integration. This does not need sequentia
 
 ### Example
 
-The expression `sqrt(a*b)*b` and the pattern `sqrt(w0*w1)*w0` already show what's needed.
+The expression `sqrt(a*b)+b` and the pattern `sqrt(w0*w1)+w0` already show what's needed.
 ```
-Level m:   expairseq::cmatch() with *this = (t1*t2*t3...tn)
+Level m:   expairseq::cmatch() with *this = (t1+t2+t3+...tn)
 Level m+1: X::cmatch() with X = function or power
 ...
-Level n:   expairseq::cmatch() with *this = (u1*u2*u3...un)
+Level n:   expairseq::cmatch() with *this = (u1*u2*u3*...un)
 ```
-`cmatch()` is called recursively walking the expression tree. 
+`cmatch()` is called recursively walking the expression tree. The toplevel `cmatch` needs to know if, when a term matches, if a lower `cmatch` has more possibilities for matching (i.e. it is commutative and not all permutations have been exhausted). In that case the lower `cmatch` should "yield" the next matching.
