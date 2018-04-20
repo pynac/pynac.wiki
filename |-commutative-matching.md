@@ -7,7 +7,7 @@ In contrast Mathematica differentiates between `f[a + b + u_] := u` where `f` do
 Secondly GiNaC's `match()` is not commutative:
 ```
 sage: w0=SR.wild(0); w1=SR.wild(1); w2=SR.wild(2)
-sage: (sqrt(c+x)*x).match(w0 * sqrt(w0+w1))
+sage: (sqrt(c+x)*x).match(w0 * sqrt(w0+w1))  # no output: fail
 sage: (sqrt(c+x)*x).match(w1 * sqrt(w0+w1))
 {$0: c, $1: x}
 ssage: (sqrt(c*x)*x).match(w0 * sqrt(w0*w1))  # no output: fail
@@ -19,3 +19,11 @@ The intended application is rule-based integration. This does not need sequentia
 
 ### Example
 
+The expression `sqrt(a*b)*b` and the pattern `sqrt(w0*w1)*w0` already show what's needed.
+```
+Level m:   expairseq::cmatch() with *this = (t1*t2*t3...tn)
+Level m+1: X::cmatch() with X = function or power
+...
+Level n:   expairseq::cmatch() with *this = (u1*u2*u3...un)
+```
+`cmatch()` is called recursively walking the expression tree. 
