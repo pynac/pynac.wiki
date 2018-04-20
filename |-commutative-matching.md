@@ -26,4 +26,4 @@ Level m+1: X::cmatch() with X = function or power
 ...
 Level n:   expairseq::cmatch() with *this = (u1*u2*u3*...un)
 ```
-`cmatch()` is called recursively walking the expression tree. The toplevel `cmatch` needs to know if, when a term matches, if a lower `cmatch` has more possibilities for matching (i.e. it is commutative and not all permutations have been exhausted). In that case the lower `cmatch` should "yield" the next matching.
+`cmatch()` is called recursively walking the expression tree. The toplevel `cmatch` needs to know if, when a term matches, if a lower `cmatch` has more possibilities for matching (i.e. it is commutative and not all permutations have been exhausted). In that case the lower `cmatch` should "yield" the next matching. This however ideally needs to happen without again calling the `cmatch`es in the noncommutative levels between because we already know they match---in principle this is always so between two commutative match levels.
