@@ -15,7 +15,7 @@ sage: (sqrt(c*x)*x).match(w1 * sqrt(w0*w1))
 {$0: c, $1: x}
 ```
 
-The intended application is rule-based integration. This does not need sequential variables. The use case and the needed algorithm is already different enough that an enhancement of `match()` makes no sense, rather a new implementation is planned.
+The intended application is rule-based integration. This does not need sequential variables (there are practically no Rubi rules with double underscore wildcards). The use case and the needed algorithm is already different enough from GiNaC's `match()` that an enhancement of `match()` makes no sense, rather a new implementation is planned.
 
 ### Example
 
