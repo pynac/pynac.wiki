@@ -1,4 +1,10 @@
 ### pynac-0.7.19 (2018-Apr-08)
+* implement commutative matching; fix GiNaC's matching deficiencies (Sage #25168)
+* substitute patternless if no wildcards present
+* remove some compiler warnings
+* update AX_CXX_COMPILE_STDCXX.m4 
+
+### pynac-0.7.19 (2018-Apr-08)
 * fix `exp(c*f(x))` simplification
 * fix `cases(...).subs(...)`
 * `function::info` for `min/max_symbolic`; see Sage #21945
