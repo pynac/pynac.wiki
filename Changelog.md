@@ -1,4 +1,4 @@
-### pynac-0.7.19 (2018-Apr-08)
+### pynac-0.7.20 (2018-May-29)
 * implement commutative matching; fix GiNaC's matching deficiencies (Sage #25168)
 * substitute patternless if no wildcards present
 * remove some compiler warnings
