@@ -1,3 +1,9 @@
+### pynac-0.7.21 (2018-Jun-06)
+* add missing file
+* matching fixes
+* provide working versions of quo_rem and rational decomposition
+* information for packagers
+
 ### pynac-0.7.20 (2018-May-29)
 * implement commutative matching; fix GiNaC's matching deficiencies (Sage #25168)
 * substitute patternless if no wildcards present
