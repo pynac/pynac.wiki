@@ -18,6 +18,8 @@ The extensive Rubi testsuite is an ideal tool to determine the completeness of a
 
 5. each antiderivative solution is identical to Rubi's solution, i.e., the difference is zero within the CAS, without simplification.
 
-An implementation aiming at Rubi conformity of type 1 may be independent of attempting a type 5 implementation, but a type 2 implementation certainly is not, because the differences in expressions build up and are propagated from rules applied at the end of the computation to those applied at the start---no simplification can handle all possible changes, in fact, the needed simplifications are a great testsuite for the CAS themselves. With increasing expression complexity simplification may become the main bottleneck, leading to another type of implementation:
+An implementation aiming at Rubi conformity of type 1 may be independent of attempting a type 5 implementation, but a type 2 implementation certainly is not, because the differences in expressions build up and are propagated from rules applied at the end of the computation to those applied at the start---no simplification can handle all possible changes, in fact, the needed simplifications are a great testsuite for the CAS themselves. With increasing expression complexity simplification may become the main test bottleneck, leading to another type of implementation:
 
-* 2x/3x/4x. the computations of each test case may not exceed a predefined time (seconds).
+* 2x/3x/4x. success is on the condition that the computations of each test case may not exceed a predefined time (seconds)
+
+This condition will force especially the complex solutions to be more similar to the respective solution by Rubi.
