@@ -4,3 +4,16 @@ The original Rubi implementation is in Mathematica. There is an attempt to do a 
 
 The philosophy behind using the same approach is centered on the idea that Rubi is essentially software---it is in flux, and Rubi updates need to be propagated to derived implementations, ideally as changes to the ruleset. From this perspective a ruleset-centric approach is natural. The alternative idea is that Rubi is a form of knowledge, and the knowledge can be used in different ways. Moreover, the Rubi knowledge is in different states of flux, the central algebraic rulesets like 1.1.1.* are certainly crystallized now, while work seems to happen more on the periphery and other areas.
 
+### Types of implementations
+
+The extensive Rubi testsuite is an ideal tool to determine the completeness of any implementation of the Rubi ruleset. There are however several degrees of conformity---an implementation might solve 100% of the testsuite, in the sense that
+
+1. each antiderivative solution, when differentiated, is provably equal to the integrated expression;
+
+2. each antiderivative solution, when differentiated, can be automatically proved equal to the integrated expression; this is usually done by applying the CAS's simplification function(s) to the difference of both and defining the zero outcome as success; the functions applied should be fixed beforehand;
+
+3. each antiderivative solution can be automatically proved equal to Rubi's solution; this solution is contained and readily available in the testsuite;
+
+4. each antiderivative solution can be automatically proved equal to Rubi's solution, and its complexity (expression tree size) is not greater than the one by Rubi;
+
+5. each antiderivative solution is identical to Rubi's solution, i.e., the difference is zero within the CAS, without simplification.
