@@ -22,4 +22,4 @@ An implementation aiming at Rubi conformity of type 1 may be independent of atte
 
 * 2x/3x/4x. success is on the condition that the computations of each test case may not exceed a predefined time (seconds)
 
-This condition will force especially the complex solutions to be more similar to the respective solution by Rubi.
+With 3x/4x this condition (which is only practical) will force especially the complex solutions to be more similar to the respective solution by Rubi. With 2x it puts major importance on the CAS's simplification abilities---if they are difficult to improve then a type 2x implementation might even be impossible.
