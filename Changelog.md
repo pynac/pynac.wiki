@@ -1,3 +1,11 @@
+### pynac-0.7.22 (2018-Jun-24)
+* fix matching
+* fix rational decomposition
+* fix power inconsistency
+* internal fix of another power inconsistency (Sage 25639)
+* `(x^a)^b --> x^(ab)` IF x real, a odd integer, ab integer
+* add ex::treesize() as complexity metric
+
 ### pynac-0.7.21 (2018-Jun-06)
 * add missing file
 * matching fixes
