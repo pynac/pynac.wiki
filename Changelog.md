@@ -1,3 +1,8 @@
+### pynac-0.7.23 (2019-Jan-02)
+* `rational_power_parts()` fix (Isuru Fernando)
+* `numeric::ratlog()` fix (Eric M Bray, Sage 25948)
+* matching improvements / fixes
+
 ### pynac-0.7.22 (2018-Jun-24)
 * fix matching
 * fix rational decomposition
