@@ -1,3 +1,6 @@
+### pynac-0.7.24 (2019-Feb-09)
+* fix behaviour under Python 3 (Jeroen Demeyer)
+
 ### pynac-0.7.23 (2019-Jan-02)
 * `rational_power_parts()` fix (Isuru Fernando)
 * `numeric::ratlog()` fix (Eric M Bray, Sage 25948)
