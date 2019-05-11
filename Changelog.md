@@ -1,3 +1,6 @@
+### pynac-0.7.25 (2019-May-11)
+* Fix compilation error with GMP long long limbs (Eric M Bray, Sage 27713)
+
 ### pynac-0.7.24 (2019-Feb-09)
 * fix behaviour under Python 3 (Jeroen Demeyer)
 
