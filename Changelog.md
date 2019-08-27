@@ -1,3 +1,7 @@
+### pynac-0.7.26 (2019-Aug-27)
+* Fix pynac.pc.in (Julien Puydt)
+* Fix mpq and mpz pythonhash (Markus Wageringel, Sage 28219)
+
 ### pynac-0.7.25 (2019-May-11)
 * Fix compilation error with GMP long long limbs (Eric M Bray, Sage 27713)
 
