@@ -1,3 +1,11 @@
+### pynac-0.7.29 (2021-Jun-29)
+* Only use builtin for smull_overflow if supported by the compiler (Matthias Koeppe)
+* trac 31585 32-bit overflow (Dave Witte Morris)
+
+### pynac-0.7.28 (2021-Jun-28)
+
+### pynac-0.7.27 (2021-Jan-24)
+
 ### pynac-0.7.26 (2019-Aug-27)
 * Fix pynac.pc.in (Julien Puydt)
 * Fix mpq and mpz pythonhash (Markus Wageringel, Sage 28219)
